@@ -31,7 +31,7 @@
 #anyway .aw-top{background:var(--purple)}
 #anyway .aw-nav{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:27px;padding-bottom:27px;border-bottom:1px solid var(--line)}
 #anyway .aw-logo{display:inline-block;font-size:2.15rem;font-weight:800;letter-spacing:-.08em;line-height:1.1}
-#anyway .aw-logo i{font-style:normal;color:#79579c}
+#anyway .aw-logo i{display:inline-block;margin-left:.16em;font-style:normal;color:#79579c;font-size:.72em;letter-spacing:0;transform:translateY(-.04em)}
 #anyway .aw-navlinks{display:flex;align-items:center;gap:27px;font-size:.875rem}
 #anyway .aw-navlinks a{position:relative;padding:7px 0}
 #anyway .aw-navlinks a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -52,6 +52,7 @@
 #anyway .aw-topic-top{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:18px}
 #anyway .aw-asterisk{font-size:2.8rem;line-height:.8;color:#9476b7;font-weight:400}
 #anyway .aw-topic-card p{font-size:2.15rem;font-weight:500;line-height:1.18;letter-spacing:-.05em;padding:30px 0}
+#anyway .aw-idiom{color:#79579c;background:linear-gradient(transparent 68%,var(--yellow) 68%);font-weight:650}
 #anyway .aw-topic-bottom{font-size:.8125rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
 #anyway .aw-reply{position:absolute;right:-10px;bottom:38px;max-width:255px;background:var(--yellow);border-radius:22px 22px 5px 22px;padding:21px 25px;transform:rotate(5deg);font-size:1.5rem;font-weight:500;line-height:1.25;letter-spacing:-.035em;box-shadow:0 8px 12px rgba(67,38,98,.04)}
 #anyway .aw-sticker{position:absolute;top:3px;right:0;border:1px solid #6f558a;background:var(--purple);border-radius:50%;width:110px;height:110px;display:flex;justify-content:center;align-items:center;transform:rotate(14deg);font-size:.8125rem;line-height:1.25;text-align:center;letter-spacing:.04em}
@@ -105,12 +106,17 @@
 #anyway .aw-ticket .aw-button{width:100%;justify-content:space-between}
 #anyway .aw-ticket-note{font-size:.8125rem;color:#716945;margin-top:13px;text-align:center}
 #anyway .aw-reviews-shell{background:#f0eafa}
-#anyway .aw-reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-#anyway .aw-review{border:1px solid #d6cae4;border-radius:18px;min-height:255px;padding:26px;background:rgba(255,255,255,.4);display:flex;flex-direction:column}
-#anyway .aw-review-num{font-size:.8125rem;color:#806c92;margin-bottom:23px}
-#anyway .aw-review p{font-size:1.15rem;line-height:1.45;letter-spacing:-.025em}
-#anyway .aw-review-bottom{margin-top:auto;padding-top:30px;font-size:.8125rem;color:var(--muted)}
-#anyway .aw-review-status{display:inline-flex;background:#e4d8f4;color:#624c7a;font-size:.75rem;padding:4px 10px;border-radius:100px;margin-bottom:15px;align-self:flex-start}
+#anyway .aw-reviews-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin:22px 0 35px}
+#anyway .aw-review-controls{display:flex;gap:10px}
+#anyway .aw-review-arrow{width:46px;height:46px;border:1px solid #bdaecc;border-radius:50%;background:transparent;font-size:1.25rem;display:grid;place-items:center;transition:background .2s,transform .2s}
+#anyway .aw-review-arrow:hover:not(:disabled){background:#fff;transform:translateY(-2px)}
+#anyway .aw-review-arrow:disabled{opacity:.35}
+#anyway .aw-reviews-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(390px,82vw);gap:17px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 16px}
+#anyway .aw-reviews-track::-webkit-scrollbar{display:none}
+#anyway .aw-review-image{scroll-snap-align:start;border:1px solid #d6cae4;border-radius:22px;min-height:330px;background:rgba(255,255,255,.48);overflow:hidden;display:grid;place-items:center}
+#anyway .aw-review-image img{display:block;width:100%;height:auto;max-height:570px;object-fit:contain;background:#fff}
+#anyway .aw-review-placeholder{padding:35px;text-align:center;color:var(--muted)}
+#anyway .aw-review-placeholder strong{display:block;color:var(--ink);font-size:1.2rem;font-weight:550;margin-bottom:10px}
 #anyway .aw-faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px}
 #anyway .aw-faq h2{margin-top:22px}
 #anyway .aw-faq details{border-bottom:1px solid var(--line)}
@@ -135,73 +141,71 @@
 #anyway [hidden]{display:none!important}
 @media(min-width:1600px){#anyway .aw-wrap{max-width:1420px}#anyway .aw-hero{gap:100px}#anyway .aw-topic-card{max-width:385px}#anyway .aw-topic-card p{font-size:2.4rem}}
 @media(max-width:1000px){#anyway .aw-wrap{padding-left:30px;padding-right:30px}#anyway .aw-navlinks{gap:16px}#anyway .aw-nav-cta{display:none}#anyway .aw-hero{gap:15px}#anyway .aw-conversation{min-height:420px;padding:25px 12px}#anyway .aw-topic-card{padding:24px;max-width:285px}#anyway .aw-topic-card p{font-size:1.8rem}#anyway .aw-reply{right:0;bottom:38px;font-size:1.25rem;max-width:210px}#anyway .aw-sticker{width:90px;height:90px;font-size:.75rem;right:2px;top:0}#anyway .aw-teacher{gap:45px}#anyway .aw-price{gap:45px}#anyway .aw-faq{gap:40px}#anyway .aw-format-card{padding:23px}#anyway .aw-section{padding-top:75px;padding-bottom:75px}#anyway .aw-contact{padding-top:55px;padding-bottom:50px}}
-@media(max-width:700px){#anyway .aw-wrap{padding-left:22px;padding-right:22px}#anyway .aw-draft{font-size:.75rem}#anyway .aw-draft span{display:none}#anyway .aw-nav{padding:21px 0;gap:20px;align-items:center}#anyway .aw-logo{font-size:1.9rem}#anyway .aw-navlinks{gap:15px;font-size:.8125rem}#anyway .aw-navlinks .aw-desktop{display:none}#anyway .aw-hero{grid-template-columns:1fr;padding-top:35px;padding-bottom:24px;gap:15px}#anyway h1{font-size:clamp(3.05rem,11.5vw,4.9rem);letter-spacing:-.065em;max-width:560px}#anyway .aw-location{font-size:.8125rem;margin-bottom:23px}#anyway .aw-hero-copy>p{font-size:1rem;margin-top:24px;max-width:400px}#anyway .aw-hero-actions{margin-top:26px;gap:14px}#anyway .aw-button{padding:16px 22px;font-size:.9375rem;gap:22px}#anyway .aw-hero-note{font-size:.75rem;max-width:118px}#anyway .aw-conversation{width:100%;max-width:420px;margin:10px auto 0;min-height:385px;padding:35px 22px}#anyway .aw-topic-card{max-width:290px}#anyway .aw-topic-card p{font-size:1.9rem;padding:26px 0}#anyway .aw-reply{right:2px;bottom:20px;font-size:1.25rem;max-width:220px;padding:18px 23px}#anyway .aw-sticker{right:4px;top:4px}#anyway .aw-orbit{inset:15px 5px}#anyway .aw-hero-bottom{font-size:.75rem;gap:15px;padding:18px 0}#anyway .aw-hero-bottom span:last-child{display:none}#anyway .aw-section{padding-top:57px;padding-bottom:57px}#anyway .aw-eyebrow{font-size:.75rem}#anyway h2{font-size:2.35rem}#anyway .aw-section-heading{display:block;margin:20px 0 28px}#anyway .aw-section-heading>p{margin-top:20px;max-width:400px;font-size:.9375rem}#anyway .aw-format-grid{grid-template-columns:1fr;gap:13px}#anyway .aw-format-card{min-height:0;padding:25px}#anyway .aw-step{margin-bottom:28px}#anyway .aw-format-card p{max-width:450px}#anyway .aw-manifesto{margin-top:33px;gap:19px;padding-top:25px;align-items:flex-start}#anyway .aw-manifesto p{font-size:1.2rem}#anyway .aw-manifesto .aw-asterisk{font-size:3.4rem}#anyway .aw-teacher{grid-template-columns:1fr;gap:35px}#anyway .aw-teacher-visual{max-width:360px;width:100%;margin:0 auto;padding:10px 10px 25px}#anyway .aw-photo-frame{aspect-ratio:4/3.7}#anyway .aw-photo-tag{right:0;font-size:1.125rem}#anyway .aw-teacher-copy h2{margin-top:20px}#anyway .aw-fact{font-size:.875rem}#anyway .aw-price{grid-template-columns:1fr;gap:30px}#anyway .aw-ticket{padding:28px}#anyway .aw-price-detail{margin-top:25px}#anyway .aw-price-number{font-size:4rem}#anyway .aw-reviews-grid{grid-template-columns:1fr;gap:12px}#anyway .aw-review{min-height:200px}#anyway .aw-review-num{margin-bottom:15px}#anyway .aw-faq{grid-template-columns:1fr;gap:28px}#anyway .aw-faq summary{font-size:1rem;padding:20px 0}#anyway .aw-faq details>p{padding-right:15px}#anyway .aw-contact{display:block;padding-top:44px;padding-bottom:36px}#anyway .aw-contact-action{margin-top:28px;max-width:100%;min-width:0}#anyway .aw-contact h2{font-size:2.5rem}#anyway .aw-footer{flex-wrap:wrap;gap:12px}#anyway .aw-footer span{font-size:.75rem}#anyway .aw-footer>a:last-child{width:100%;padding-top:8px}}
+@media(max-width:700px){#anyway .aw-wrap{padding-left:22px;padding-right:22px}#anyway .aw-nav{padding:21px 0;gap:20px;align-items:center}#anyway .aw-logo{font-size:1.9rem}#anyway .aw-navlinks{gap:15px;font-size:.8125rem}#anyway .aw-navlinks .aw-desktop{display:none}#anyway .aw-hero{grid-template-columns:1fr;padding-top:35px;padding-bottom:24px;gap:15px}#anyway h1{font-size:clamp(2.7rem,10.8vw,4.5rem);letter-spacing:-.065em;max-width:560px}#anyway .aw-location{font-size:.8125rem;margin-bottom:23px}#anyway .aw-hero-copy>p{font-size:1rem;margin-top:24px;max-width:400px}#anyway .aw-button{padding:16px 22px;font-size:.9375rem;gap:22px}#anyway .aw-conversation{width:100%;max-width:420px;margin:10px auto 0;min-height:385px;padding:35px 22px}#anyway .aw-topic-card{max-width:290px}#anyway .aw-topic-card p{font-size:1.9rem;padding:26px 0}#anyway .aw-reply{right:2px;bottom:20px;font-size:1.25rem;max-width:220px;padding:18px 23px}#anyway .aw-sticker{right:4px;top:4px}#anyway .aw-orbit{inset:15px 5px}#anyway .aw-hero-bottom{font-size:.75rem;gap:15px;padding:18px 0}#anyway .aw-hero-bottom span:last-child{display:none}#anyway .aw-section{padding-top:57px;padding-bottom:57px}#anyway .aw-eyebrow{font-size:.75rem}#anyway h2{font-size:2.35rem}#anyway .aw-section-heading{display:block;margin:20px 0 28px}#anyway .aw-section-heading>p{margin-top:20px;max-width:400px;font-size:.9375rem}#anyway .aw-format-grid{grid-template-columns:1fr;gap:13px}#anyway .aw-format-card{min-height:0;padding:25px}#anyway .aw-step{margin-bottom:28px}#anyway .aw-format-card p{max-width:450px}#anyway .aw-manifesto{margin-top:33px;gap:19px;padding-top:25px;align-items:flex-start}#anyway .aw-manifesto p{font-size:1.2rem}#anyway .aw-manifesto .aw-asterisk{font-size:3.4rem}#anyway .aw-teacher{grid-template-columns:1fr;gap:35px}#anyway .aw-teacher-visual{max-width:360px;width:100%;margin:0 auto;padding:10px 10px 25px}#anyway .aw-photo-frame{aspect-ratio:4/3.7}#anyway .aw-photo-tag{right:0;font-size:1.125rem}#anyway .aw-teacher-copy h2{margin-top:20px}#anyway .aw-fact{font-size:.875rem}#anyway .aw-price{grid-template-columns:1fr;gap:30px}#anyway .aw-ticket{padding:28px}#anyway .aw-reviews-head{align-items:center}#anyway .aw-reviews-track{grid-auto-columns:88vw}#anyway .aw-review-image{min-height:280px}#anyway .aw-faq{grid-template-columns:1fr;gap:28px}#anyway .aw-faq summary{font-size:1rem;padding:20px 0}#anyway .aw-faq details>p{padding-right:15px}#anyway .aw-contact{display:block;padding-top:44px;padding-bottom:36px}#anyway .aw-contact-action{margin-top:28px;max-width:100%;min-width:0}#anyway .aw-contact h2{font-size:2.5rem}#anyway .aw-footer{flex-wrap:wrap;gap:12px}#anyway .aw-footer span{font-size:.75rem}#anyway .aw-footer>a:last-child{width:100%;padding-top:8px}}
 @media(prefers-reduced-motion:reduce){#anyway *,#anyway *::before,#anyway *::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <main id="anyway">
 <a href="#aw-format" style="position:absolute;left:-10000px" onfocus="this.style.left='20px'" onblur="this.style.left='-10000px'">Перейти к содержанию</a>
-<div class="aw-draft" data-aw-draft>Первая версия дизайна <span>· Цена, контакты, преподаватель и отзывы ждут ваших данных</span></div>
 <div class="aw-top" id="aw-home">
 <div class="aw-wrap">
 <header class="aw-nav">
-<a class="aw-logo" href="#aw-home" aria-label="Anyway — на главную">anyway<i>✳</i></a>
+<a class="aw-logo" href="#aw-home" aria-label="Anyway — на главную">anyway<i aria-hidden="true">ᨐ</i></a>
 <nav class="aw-navlinks" aria-label="Навигация по странице">
-<a href="#aw-format">О клубе</a><a class="aw-desktop" href="#aw-teacher">Преподаватель</a><a href="#aw-price">Цена</a><a class="aw-desktop" href="#aw-reviews">Отзывы</a><a class="aw-desktop" href="#aw-faq">FAQ</a>
+<a href="#aw-format">О клубе</a><a class="aw-desktop" href="#aw-teacher">Преподаватель</a><a href="#aw-price">В клуб</a><a class="aw-desktop" href="#aw-reviews">Отзывы</a><a class="aw-desktop" href="#aw-faq">FAQ</a>
 </nav>
 <a class="aw-nav-cta" href="#aw-contact">Хочу в клуб ↗</a>
 </header>
 <section class="aw-hero" aria-labelledby="aw-title">
 <div class="aw-hero-copy">
 <div class="aw-location">Лимассол, Кипр <span>Встречаемся офлайн</span></div>
-<h1 id="aw-title">Твой английский.<br>Твои люди.<br><span class="aw-highlight">Just say it.</span></h1>
-<p>Разговорный клуб Anyway — место, где английский становится поводом встретиться, познакомиться и поговорить обо всём на свете.</p>
-<div class="aw-hero-actions"><a class="aw-button" href="#aw-price">Хочу на встречу <span class="aw-arrow" aria-hidden="true">↗</span></a><span class="aw-hero-note">Можно волноваться.<br>И всё равно пробовать.</span></div>
+<h1 id="aw-title">Разговорный клуб <span class="aw-highlight">Anyway</span><br>в Лимассоле.<br>Практика со смыслом.</h1>
+<p>Место, где английский становится поводом встретиться и поговорить обо всём на свете.</p>
 </div>
 <div class="aw-conversation" aria-label="Пример разговорного вопроса">
 <div class="aw-orbit" aria-hidden="true"></div>
-<div class="aw-topic-card"><div class="aw-topic-top"><span>A little conversation starter</span><span class="aw-asterisk" aria-hidden="true">✳</span></div><p>What would you try if you weren’t afraid of being bad at it?</p><div class="aw-topic-bottom"><span>Take your time. We’re listening.</span><span aria-hidden="true">♡</span></div></div>
+<div class="aw-topic-card"><div class="aw-topic-top"><span>A little conversation starter</span><span class="aw-asterisk" aria-hidden="true">✳</span></div><p>What would you try if you weren’t afraid of <span class="aw-idiom">falling flat on your face</span>?</p><div class="aw-topic-bottom"><span>Take your time. We’re listening.</span><span aria-hidden="true">♡</span></div></div>
 <div class="aw-sticker" aria-hidden="true">LESS PERFECT.<br>MORE YOU.</div>
 <div class="aw-reply" aria-hidden="true">My English?<br>A work in progress :)</div>
 </div>
 </section>
-<div class="aw-hero-bottom"><span>Живой английский</span><span>Новые знакомства</span><span>Место быть собой</span><span>See you around, Limassol.</span></div>
+<div class="aw-hero-bottom"><span>Живой английский</span><span>Новые знакомства</span><span>Классные фразы</span><span>See you around, Limassol.</span></div>
 </div>
 </div>
 <section id="aw-format" class="aw-section aw-wrap" aria-labelledby="aw-format-title">
 <div class="aw-eyebrow">Что такое Anyway</div>
-<div class="aw-section-heading"><h2 id="aw-format-title">Есть о чём поговорить.<br>И есть с кем.</h2><p>Меньше репетировать ответы в голове. Больше говорить, слушать и узнавать друг друга.</p></div>
+<div class="aw-section-heading"><h2 id="aw-format-title">Меньше репетировать ответы в голове.<br>Больше говорить, слушать и узнавать друг друга.</h2></div>
 <div class="aw-format-grid">
-<article class="aw-format-card"><div class="aw-step"><span>01 / Включаемся</span><span>hello, you</span></div><h3>Начинаем<br>с простого</h3><p>Знакомимся, немного рассказываем о себе и разогреваемся короткими вопросами. Чтобы первый «hello» дался чуть легче.</p></article>
-<article class="aw-format-card"><div class="aw-step"><span>02 / Разговариваем</span><span>let’s talk</span></div><h3>Обсуждаем то,<br>что цепляет</h3><p>Делимся историями, обсуждаем идеи и разные точки зрения. Английский нужен, чтобы сказать что-то своё.</p></article>
-<article class="aw-format-card"><div class="aw-step"><span>03 / Пробуем ещё</span><span>say it anyway</span></div><h3>Ищем слова.<br>Находим общий язык.</h3><p>Задаём вопросы, подхватываем мысли друг друга и пробуем новые выражения в живом разговоре.</p></article>
+<article class="aw-format-card"><div class="aw-step"><span>01 / До встречи</span><span>get ready</span></div><h3>Подготовка<br>к встрече</h3><p>У каждой встречи своя тема. Заранее высылаю Quizlet с полезными фразами и небольшое домашнее задание. Можно подготовиться, а можно прийти без подготовки — it’s up to you.</p></article>
+<article class="aw-format-card"><div class="aw-step"><span>02 / Встречаемся</span><span>let’s talk</span></div><h3>Сама<br>встреча</h3><p>Обсуждаем то, что цепляет, делимся историями, идеями и разными точками зрения. А ещё играем в разговорные игры.</p></article>
+<article class="aw-format-card"><div class="aw-step"><span>03 / Закрепляем</span><span>use it</span></div><h3>Новые фразы<br>становятся своими</h3><p>Отрабатываем новые выражения: используем их в речи, встречаем в вопросах и возвращаемся к ним снова, чтобы они действительно запомнились.</p></article>
 </div>
 <div class="aw-manifesto"><span class="aw-asterisk" aria-hidden="true">✳</span><p>Необязательно знать все слова,<br>чтобы тебе было что сказать.</p></div>
 </section>
 <section id="aw-teacher" class="aw-teacher-shell" aria-labelledby="aw-teacher-title">
 <div class="aw-wrap aw-section aw-teacher">
 <div class="aw-teacher-visual"><div class="aw-photo-frame"><div class="aw-photo-placeholder" data-aw-photo-placeholder><span class="aw-initial" aria-hidden="true">a.</span><p>Здесь будет настоящее<br>фото преподавателя</p></div><img data-aw-photo hidden alt="Преподаватель клуба Anyway" loading="lazy"></div><div class="aw-photo-tag">Your friendly English person ♡</div></div>
-<div class="aw-teacher-copy"><div class="aw-eyebrow">Кто ведёт встречи</div><h2 id="aw-teacher-title">Приятно<br>познакомиться!</h2><p data-aw-teacher-bio>Здесь расскажем о преподавателе: почему появился Anyway, какой у ведущего опыт и как он помогает участникам разговориться.</p><div class="aw-fact"><strong>Имя</strong><span data-aw-teacher-name>Добавим имя</span></div><div class="aw-fact"><strong>Опыт</strong><span data-aw-teacher-experience>Добавим ваш опыт</span></div><div class="aw-fact"><strong>Образование</strong><span data-aw-teacher-education>Добавим квалификацию</span></div><p class="aw-teacher-sentence">Здесь хочется говорить<br>своим голосом.</p></div>
+<div class="aw-teacher-copy"><div class="aw-eyebrow">Кто ведёт встречи</div><h2 id="aw-teacher-title">Приятно<br>познакомиться!</h2><p data-aw-teacher-bio>Меня зовут Аня. Я преподаватель с опытом 7 лет. Я люблю вести разговорные клубы, потому что английский и социализация — мои любимые вещи. Мне нравится слушать вас и помогать.</p><div class="aw-fact"><strong>Опыт</strong><span data-aw-teacher-experience>7 лет преподавания</span></div><div class="aw-fact"><strong>Английский</strong><span data-aw-teacher-education>CAE Grade A · уровень C2</span></div><div class="aw-fact"><strong>Квалификация</strong><span>Сертификат TESOL · педагогическое образование</span></div></div>
 </div>
 </section>
 <section id="aw-price" class="aw-wrap aw-section aw-price" aria-labelledby="aw-price-title">
-<div class="aw-price-copy"><div class="aw-eyebrow">Присоединиться к клубу</div><h2 id="aw-price-title">Твой следующий<br>«let’s meet».</h2><p>Выбраться из привычного круга, поговорить по-английски и познакомиться с людьми в своём городе.</p><div class="aw-price-detail"><p>Где встречаемся<small data-aw-location>Лимассол · адрес добавим</small></p><p>Когда встречаемся<small data-aw-schedule>Добавим расписание</small></p></div></div>
-<div class="aw-ticket"><div class="aw-ticket-head"><span>Встреча Anyway</span><span>in real life</span></div><div class="aw-price-number" data-aw-price>€ —</div><p class="aw-price-unit" data-aw-price-unit>за одну встречу · стоимость добавим</p><ul class="aw-ticket-list"><li>Практика разговорного английского</li><li>Живое общение в Лимассоле</li><li>Встреча с преподавателем</li></ul><a class="aw-button" href="#aw-contact">Как присоединиться <span class="aw-arrow" aria-hidden="true">↗</span></a><p class="aw-ticket-note" data-aw-duration>Продолжительность и размер группы добавим</p></div>
+<div class="aw-price-copy"><div class="aw-eyebrow">Присоединиться к клубу</div><h2 id="aw-price-title">Твой следующий<br>«let’s meet».</h2><p>Выбраться из привычного круга, поговорить по-английски и познакомиться с людьми в своём городе.</p></div>
+<div class="aw-ticket"><div class="aw-ticket-head"><span>Встреча Anyway</span><span>in real life</span></div><ul class="aw-ticket-list"><li>Практика разговорного английского</li><li>Живое общение в Лимассоле</li><li>Материалы для встречи</li><li>Новые фразы в Quizlet</li><li>Новые знакомства</li></ul><a class="aw-button" href="#aw-contact">Как присоединиться <span class="aw-arrow" aria-hidden="true">↗</span></a></div>
 </section>
 <section id="aw-reviews" class="aw-reviews-shell" aria-labelledby="aw-reviews-title">
-<div class="aw-wrap aw-section"><div class="aw-eyebrow">Голоса клуба</div><div class="aw-section-heading"><h2 id="aw-reviews-title">А как это —<br>быть в Anyway?</h2><p>Этот раздел — для настоящих впечатлений участников.</p></div><div class="aw-reviews-grid" data-aw-reviews><article class="aw-review"><span class="aw-review-num">01 / Впечатления</span><span class="aw-review-status">Место для отзыва</span><p>Здесь будет отзыв<br>участника клуба.</p><div class="aw-review-bottom">Текст и имя добавим с разрешения автора</div></article><article class="aw-review"><span class="aw-review-num">02 / Атмосфера</span><span class="aw-review-status">Место для отзыва</span><p>Здесь будет ещё одна<br>живая история.</p><div class="aw-review-bottom">Можно добавить скриншот или цитату</div></article><article class="aw-review"><span class="aw-review-num">03 / Общение</span><span class="aw-review-status">Место для отзыва</span><p>И ещё один взгляд<br>на встречи Anyway.</p><div class="aw-review-bottom">Без выдуманных оценок и достижений</div></article></div></div>
+<div class="aw-wrap aw-section"><div class="aw-eyebrow">Голоса клуба</div><div class="aw-reviews-head"><h2 id="aw-reviews-title">А как это —<br>быть в Anyway?</h2><div class="aw-review-controls" aria-label="Переключить отзывы"><button class="aw-review-arrow" type="button" data-aw-review-prev aria-label="Предыдущий отзыв">←</button><button class="aw-review-arrow" type="button" data-aw-review-next aria-label="Следующий отзыв">→</button></div></div><div class="aw-reviews-track" data-aw-reviews><div class="aw-review-image aw-review-placeholder"><div><strong>Здесь появятся отзывы</strong>Добавьте ссылки на изображения отзывов в списке reviewImages внизу файла.</div></div></div></div>
 </section>
 <section id="aw-faq" class="aw-wrap aw-section aw-faq" aria-labelledby="aw-faq-title">
 <div><div class="aw-eyebrow">Немного ясности</div><h2 id="aw-faq-title">А можно<br>спросить?</h2></div>
 <div>
-<details open><summary>Какой уровень английского нужен?</summary><p data-aw-faq-level>Добавим подходящие уровни и подскажем, как понять, комфортно ли вам будет в группе.</p></details>
-<details><summary>А если я стесняюсь и боюсь ошибок?</summary><p data-aw-faq-anxiety>Волноваться перед разговором на другом языке естественно. Anyway задуман как дружелюбное место для практики. Здесь добавим, как преподаватель поддерживает участников и работает с ошибками.</p></details>
-<details><summary>Можно прийти одному?</summary><p data-aw-faq-alone>Добавим ответ о том, как проходит знакомство и нужно ли приходить с кем-то.</p></details>
-<details><summary>Где и когда проходят встречи?</summary><p data-aw-faq-location>Встречаемся очно в Лимассоле. Точный адрес, дни и время добавим перед запуском страницы.</p></details>
-<details><summary>Нужно ли готовиться заранее?</summary><p data-aw-faq-preparation>Добавим, нужно ли заранее знакомиться с темой встречи, читать материалы или что-то приносить с собой.</p></details>
-<details><summary>Как записаться и оплатить встречу?</summary><p data-aw-faq-payment>Здесь будут способ записи, условия оплаты и правила отмены. Сейчас страница показывает дизайн и не принимает заявки или платежи.</p></details>
+<details open><summary>Какой уровень английского нужен?</summary><p data-aw-faq-level>Есть две группы: A2–B1 и B1+–C1. Можно выбрать ту, в которой вам будет комфортнее говорить и понимать других участников.</p></details>
+<details><summary>А если я стесняюсь и боюсь ошибок?</summary><p data-aw-faq-anxiety>Это нормально. Можно волноваться, подбирать слова и всё равно пробовать — атмосфера на встречах дружелюбная и поддерживающая.</p></details>
+<details><summary>Можно прийти одному?</summary><p data-aw-faq-alone>Конечно! Можно прийти одному, а можно захватить друзей.</p></details>
+<details><summary>Где и когда проходят встречи?</summary><p data-aw-faq-location>Встречаемся очно в Лимассоле. Точные адрес и дни обсуждаем — можно <a href="#aw-contact">спросить здесь</a>.</p></details>
+<details><summary>Нужно ли готовиться заранее?</summary><p data-aw-faq-preparation>Не обязательно. Но вы всегда можете выполнить задание и выучить нужные слова — это поможет чувствовать себя увереннее на встрече.</p></details>
+<details><summary>Как записаться и оплатить встречу?</summary><p data-aw-faq-payment>Напишите мне в личные сообщения по ссылке ниже — я расскажу о ближайшей встрече и оплате.</p></details>
 </div>
 </section>
-<section id="aw-contact" class="aw-contact-shell" aria-labelledby="aw-contact-title"><div class="aw-wrap"><div class="aw-contact"><div><div class="aw-eyebrow" style="margin-bottom:20px">Your people. Your English.</div><h2 id="aw-contact-title">Начнём с «hello»?</h2><p>У английского появляется совсем другой смысл,<br>когда есть с кем на нём говорить.</p></div><div class="aw-contact-action"><a class="aw-button" data-aw-contact aria-disabled="true" role="link">Добавим ссылку для записи <span class="aw-arrow" aria-hidden="true">↗</span></a><p data-aw-contact-note>Здесь будет Telegram или другой контакт клуба</p></div></div><footer class="aw-footer"><a class="aw-logo" href="#aw-home">anyway<i>✳</i></a><span>Разговорный клуб · Лимассол, Кипр</span><a href="#aw-home">Back to the top ↑</a></footer></div></section>
+<section id="aw-contact" class="aw-contact-shell" aria-labelledby="aw-contact-title"><div class="aw-wrap"><div class="aw-contact"><div><div class="aw-eyebrow" style="margin-bottom:20px">Your people. Your English.</div><h2 id="aw-contact-title">Начнём с «hello»?</h2><p>У английского появляется совсем другой смысл,<br>когда есть с кем на нём говорить.</p></div><div class="aw-contact-action"><a class="aw-button" data-aw-contact aria-disabled="true" role="link">Добавим ссылку для записи <span class="aw-arrow" aria-hidden="true">↗</span></a><p data-aw-contact-note>Здесь будет Telegram или другой контакт клуба</p></div></div><footer class="aw-footer"><a class="aw-logo" href="#aw-home">anyway<i aria-hidden="true">ᨐ</i></a><span>Разговорный клуб · Лимассол, Кипр</span><a href="#aw-home">Back to the top ↑</a></footer></div></section>
 </main>
 <script>
 (function(){
@@ -210,15 +214,14 @@
    Пустые строки оставляют заметные места для заполнения.
    Сначала заполните информацию и согласуйте все тексты, затем draft: false.
    Для фото используйте прямую HTTPS-ссылку на загруженную фотографию.
-   Отзывы: [{ text: 'Настоящий отзыв', author: 'Имя', detail: 'Участник клуба' }].
+   Отзывы: загрузите изображения в GitHub и добавьте их прямые ссылки в reviewImages.
 */
 const ANYWAY = {
-  draft: true,
   teacherName: '', teacherBio: '', teacherExperience: '', teacherEducation: '', teacherPhoto: '',
   price: '', priceUnit: 'за одну встречу',
   location: '', schedule: '', durationAndGroup: '',
   contactUrl: '', contactLabel: 'Написать и записаться', contactNote: '',
-  reviews: [],
+  reviewImages: [],
   faq: {level: '', anxiety: '', alone: '', location: '', preparation: '', payment: ''}
 };
 const root=document.getElementById('anyway');
@@ -233,9 +236,14 @@ const photo=safeUrl(ANYWAY.teacherPhoto);
 if(photo){const img=root.querySelector('[data-aw-photo]');img.addEventListener('load',()=>{img.hidden=false;root.querySelector('[data-aw-photo-placeholder]').hidden=true;});img.src=photo;img.alt=ANYWAY.teacherName?ANYWAY.teacherName+' — преподаватель клуба Anyway':'Преподаватель клуба Anyway';}
 const contact=safeUrl(ANYWAY.contactUrl);
 if(contact){const el=root.querySelector('[data-aw-contact]');el.href=contact;el.removeAttribute('aria-disabled');el.removeAttribute('role');el.textContent=ANYWAY.contactLabel+' ↗';el.target='_blank';el.rel='noopener noreferrer';put('[data-aw-contact-note]',ANYWAY.contactNote||'Напишите, чтобы узнать о ближайшей встрече');}
-const reviews=ANYWAY.reviews.filter(r=>r&&typeof r.text==='string'&&r.text.trim()&&typeof r.author==='string'&&r.author.trim());
-if(reviews.length){const list=root.querySelector('[data-aw-reviews]');list.replaceChildren();reviews.forEach((r,i)=>{const article=document.createElement('article');article.className='aw-review';const number=document.createElement('span');number.className='aw-review-num';number.textContent=String(i+1).padStart(2,'0')+' / Anyway';const quote=document.createElement('blockquote');const p=document.createElement('p');p.textContent=r.text;quote.append(p);const author=document.createElement('div');author.className='aw-review-bottom';author.textContent=r.author+(r.detail?' · '+r.detail:'');article.append(number,quote,author);list.append(article);});}
-if(!ANYWAY.draft)root.querySelector('[data-aw-draft]').hidden=true;
+const reviewImages=ANYWAY.reviewImages.map(safeUrl).filter(Boolean);
+const reviewTrack=root.querySelector('[data-aw-reviews]');
+if(reviewImages.length){reviewTrack.replaceChildren();reviewImages.forEach((src,i)=>{const slide=document.createElement('figure');slide.className='aw-review-image';const img=document.createElement('img');img.src=src;img.alt='Отзыв участника клуба Anyway '+(i+1);img.loading='lazy';slide.append(img);reviewTrack.append(slide);});}
+const prev=root.querySelector('[data-aw-review-prev]');
+const next=root.querySelector('[data-aw-review-next]');
+const moveReviews=direction=>reviewTrack.scrollBy({left:direction*(reviewTrack.firstElementChild?.getBoundingClientRect().width||360),behavior:'smooth'});
+prev.addEventListener('click',()=>moveReviews(-1));next.addEventListener('click',()=>moveReviews(1));
+if(reviewImages.length<2){prev.disabled=true;next.disabled=true;}
 root.querySelectorAll('a[href^="#aw-"]').forEach(link=>link.addEventListener('click',event=>{const target=root.querySelector(link.getAttribute('href'));if(!target)return;event.preventDefault();target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
 })();
 </script>
