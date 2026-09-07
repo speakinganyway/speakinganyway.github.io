@@ -31,7 +31,7 @@
 #anyway .aw-top{background:var(--purple)}
 #anyway .aw-nav{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:27px;padding-bottom:27px;border-bottom:1px solid var(--line)}
 #anyway .aw-logo{display:inline-block;font-size:2.15rem;font-weight:800;letter-spacing:-.08em;line-height:1.1}
-#anyway .aw-logo i{display:inline-block;margin-left:.16em;font-style:normal;color:#79579c;font-size:.72em;letter-spacing:0;transform:translateY(-.04em)}
+#anyway .aw-logo i{display:inline-block;margin-left:.18em;font-style:normal;color:#79579c;font-size:.48em;letter-spacing:-.08em;transform:translateY(-.03em)}
 #anyway .aw-navlinks{display:flex;align-items:center;gap:27px;font-size:.875rem}
 #anyway .aw-navlinks a{position:relative;padding:7px 0}
 #anyway .aw-navlinks a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -51,10 +51,10 @@
 #anyway .aw-topic-card{position:relative;max-width:342px;width:100%;background:#fffdf7;border-radius:20px;padding:28px 30px 25px;box-shadow:0 18px 30px rgba(67,38,98,.08);transform:rotate(-6deg)}
 #anyway .aw-topic-top{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:18px}
 #anyway .aw-asterisk{font-size:2.8rem;line-height:.8;color:#9476b7;font-weight:400}
-#anyway .aw-topic-card p{font-size:2.15rem;font-weight:500;line-height:1.18;letter-spacing:-.05em;padding:30px 0}
+#anyway .aw-topic-card p{font-size:1.72rem;font-weight:500;line-height:1.23;letter-spacing:-.04em;padding:28px 0 78px}
 #anyway .aw-idiom{color:#79579c;background:linear-gradient(transparent 68%,var(--yellow) 68%);font-weight:650}
 #anyway .aw-topic-bottom{font-size:.8125rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
-#anyway .aw-reply{position:absolute;right:-10px;bottom:38px;max-width:255px;background:var(--yellow);border-radius:22px 22px 5px 22px;padding:21px 25px;transform:rotate(5deg);font-size:1.5rem;font-weight:500;line-height:1.25;letter-spacing:-.035em;box-shadow:0 8px 12px rgba(67,38,98,.04)}
+#anyway .aw-reply{position:absolute;right:-10px;bottom:22px;max-width:255px;background:var(--yellow);border-radius:22px 22px 5px 22px;padding:21px 25px;transform:rotate(5deg);font-size:1.5rem;font-weight:500;line-height:1.25;letter-spacing:-.035em;box-shadow:0 8px 12px rgba(67,38,98,.04)}
 #anyway .aw-sticker{position:absolute;top:3px;right:0;border:1px solid #6f558a;background:var(--purple);border-radius:50%;width:110px;height:110px;display:flex;justify-content:center;align-items:center;transform:rotate(14deg);font-size:.8125rem;line-height:1.25;text-align:center;letter-spacing:.04em}
 #anyway .aw-hero-bottom{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;padding:20px 0 25px;font-size:.875rem}
 #anyway .aw-hero-bottom span:last-child{color:#705c81}
@@ -62,15 +62,24 @@
 #anyway .aw-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin:22px 0 40px}
 #anyway h2{font-size:clamp(2.25rem,4vw,3.45rem);line-height:1.1;font-weight:500;letter-spacing:-.055em}
 #anyway .aw-section-heading>p{max-width:330px;color:var(--muted)}
-#anyway .aw-format-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-#anyway .aw-format-card{border-radius:22px;padding:28px;min-height:290px;display:flex;flex-direction:column}
+#anyway .aw-format-grid{display:grid;grid-template-columns:1fr;gap:17px}
+#anyway .aw-format-card{border-radius:22px;padding:28px;min-height:0;display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.5fr);gap:34px;align-items:center;overflow:hidden}
 #anyway .aw-format-card:nth-child(1){background:#ece5f6}
 #anyway .aw-format-card:nth-child(2){background:#f6edba}
 #anyway .aw-format-card:nth-child(3){background:#e8e4f9}
-#anyway .aw-step{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px;font-size:.875rem}
+#anyway .aw-format-copy{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+#anyway .aw-step{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;font-size:.875rem}
 #anyway .aw-step span:last-child{font-size:.8125rem;border:1px solid rgba(52,40,64,.27);border-radius:100px;padding:4px 12px}
 #anyway h3{font-size:1.5rem;font-weight:500;line-height:1.2;letter-spacing:-.035em}
 #anyway .aw-format-card p{margin-top:14px;font-size:.9375rem;line-height:1.65;color:#665a70}
+#anyway .aw-format-visual{position:relative;width:100%;min-width:0;margin:0;padding:16px 18px;border:1px solid rgba(52,40,64,.12);border-radius:16px;background:rgba(255,255,255,.42);overflow:hidden;cursor:zoom-in}
+#anyway .aw-format-visual img{display:block;width:100%;height:auto;object-fit:contain}
+#anyway .aw-format-visual span{position:absolute;right:10px;bottom:9px;padding:5px 9px;border-radius:100px;background:rgba(52,40,64,.84);color:#fff;font-size:.7rem;letter-spacing:.02em;opacity:0;transition:opacity .2s}
+#anyway .aw-format-visual:hover span,#anyway .aw-format-visual:focus-visible span{opacity:1}
+#anyway .aw-lightbox{width:min(1120px,94vw);max-width:none;border:0;border-radius:22px;padding:48px 25px 25px;background:#fff;box-shadow:0 25px 80px rgba(35,24,45,.3)}
+#anyway .aw-lightbox::backdrop{background:rgba(35,24,45,.72);backdrop-filter:blur(4px)}
+#anyway .aw-lightbox img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain}
+#anyway .aw-lightbox-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:#eee7f7;font-size:1.35rem;line-height:1}
 #anyway .aw-small-note{margin-top:23px;color:var(--muted);font-size:.8125rem}
 #anyway .aw-manifesto{margin-top:60px;display:flex;gap:28px;align-items:center;border-top:1px solid var(--line);padding-top:32px}
 #anyway .aw-manifesto p{font-size:clamp(1.25rem,2.2vw,1.8rem);line-height:1.35;letter-spacing:-.035em;max-width:830px}
@@ -99,6 +108,11 @@
 #anyway .aw-ticket{background:var(--yellow);border-radius:24px;padding:35px;position:relative}
 #anyway .aw-ticket-head{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:.9375rem}
 #anyway .aw-ticket-head span:last-child{border:1px solid #a39b67;border-radius:100px;padding:4px 12px;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}
+#anyway .aw-pricing-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 0}
+#anyway .aw-price-option{min-height:148px;padding:20px;border:1px solid rgba(113,105,69,.34);border-radius:17px;background:rgba(255,255,255,.34);display:flex;flex-direction:column}
+#anyway .aw-price-option>span{font-size:.8125rem;color:#716945}
+#anyway .aw-price-option strong{display:block;margin-top:auto;font-size:2.8rem;line-height:1;font-weight:550;letter-spacing:-.06em}
+#anyway .aw-price-option small{display:block;margin-top:6px;font-size:.75rem;color:#716945}
 #anyway .aw-price-number{font-size:4.5rem;font-weight:500;letter-spacing:-.06em;line-height:1.1;margin:28px 0 4px}
 #anyway .aw-price-unit{font-size:.875rem;color:#716945}
 #anyway .aw-ticket-list{margin:28px 0!important;list-style:none;border-top:1px dashed #b5a971;padding-top:21px!important;display:grid;gap:10px;font-size:.9375rem}
@@ -139,9 +153,9 @@
 #anyway .aw-footer .aw-logo{font-size:1.8rem}
 #anyway .aw-footer span{color:#715d81}
 #anyway [hidden]{display:none!important}
-@media(min-width:1600px){#anyway .aw-wrap{max-width:1420px}#anyway .aw-hero{gap:100px}#anyway .aw-topic-card{max-width:385px}#anyway .aw-topic-card p{font-size:2.4rem}}
-@media(max-width:1000px){#anyway .aw-wrap{padding-left:30px;padding-right:30px}#anyway .aw-navlinks{gap:16px}#anyway .aw-nav-cta{display:none}#anyway .aw-hero{gap:15px}#anyway .aw-conversation{min-height:420px;padding:25px 12px}#anyway .aw-topic-card{padding:24px;max-width:285px}#anyway .aw-topic-card p{font-size:1.8rem}#anyway .aw-reply{right:0;bottom:38px;font-size:1.25rem;max-width:210px}#anyway .aw-sticker{width:90px;height:90px;font-size:.75rem;right:2px;top:0}#anyway .aw-teacher{gap:45px}#anyway .aw-price{gap:45px}#anyway .aw-faq{gap:40px}#anyway .aw-format-card{padding:23px}#anyway .aw-section{padding-top:75px;padding-bottom:75px}#anyway .aw-contact{padding-top:55px;padding-bottom:50px}}
-@media(max-width:700px){#anyway .aw-wrap{padding-left:22px;padding-right:22px}#anyway .aw-nav{padding:21px 0;gap:20px;align-items:center}#anyway .aw-logo{font-size:1.9rem}#anyway .aw-navlinks{gap:15px;font-size:.8125rem}#anyway .aw-navlinks .aw-desktop{display:none}#anyway .aw-hero{grid-template-columns:1fr;padding-top:35px;padding-bottom:24px;gap:15px}#anyway h1{font-size:clamp(2.7rem,10.8vw,4.5rem);letter-spacing:-.065em;max-width:560px}#anyway .aw-location{font-size:.8125rem;margin-bottom:23px}#anyway .aw-hero-copy>p{font-size:1rem;margin-top:24px;max-width:400px}#anyway .aw-button{padding:16px 22px;font-size:.9375rem;gap:22px}#anyway .aw-conversation{width:100%;max-width:420px;margin:10px auto 0;min-height:385px;padding:35px 22px}#anyway .aw-topic-card{max-width:290px}#anyway .aw-topic-card p{font-size:1.9rem;padding:26px 0}#anyway .aw-reply{right:2px;bottom:20px;font-size:1.25rem;max-width:220px;padding:18px 23px}#anyway .aw-sticker{right:4px;top:4px}#anyway .aw-orbit{inset:15px 5px}#anyway .aw-hero-bottom{font-size:.75rem;gap:15px;padding:18px 0}#anyway .aw-hero-bottom span:last-child{display:none}#anyway .aw-section{padding-top:57px;padding-bottom:57px}#anyway .aw-eyebrow{font-size:.75rem}#anyway h2{font-size:2.35rem}#anyway .aw-section-heading{display:block;margin:20px 0 28px}#anyway .aw-section-heading>p{margin-top:20px;max-width:400px;font-size:.9375rem}#anyway .aw-format-grid{grid-template-columns:1fr;gap:13px}#anyway .aw-format-card{min-height:0;padding:25px}#anyway .aw-step{margin-bottom:28px}#anyway .aw-format-card p{max-width:450px}#anyway .aw-manifesto{margin-top:33px;gap:19px;padding-top:25px;align-items:flex-start}#anyway .aw-manifesto p{font-size:1.2rem}#anyway .aw-manifesto .aw-asterisk{font-size:3.4rem}#anyway .aw-teacher{grid-template-columns:1fr;gap:35px}#anyway .aw-teacher-visual{max-width:360px;width:100%;margin:0 auto;padding:10px 10px 25px}#anyway .aw-photo-frame{aspect-ratio:4/3.7}#anyway .aw-photo-tag{right:0;font-size:1.125rem}#anyway .aw-teacher-copy h2{margin-top:20px}#anyway .aw-fact{font-size:.875rem}#anyway .aw-price{grid-template-columns:1fr;gap:30px}#anyway .aw-ticket{padding:28px}#anyway .aw-reviews-head{align-items:center}#anyway .aw-reviews-track{grid-auto-columns:88vw}#anyway .aw-review-image{min-height:280px}#anyway .aw-faq{grid-template-columns:1fr;gap:28px}#anyway .aw-faq summary{font-size:1rem;padding:20px 0}#anyway .aw-faq details>p{padding-right:15px}#anyway .aw-contact{display:block;padding-top:44px;padding-bottom:36px}#anyway .aw-contact-action{margin-top:28px;max-width:100%;min-width:0}#anyway .aw-contact h2{font-size:2.5rem}#anyway .aw-footer{flex-wrap:wrap;gap:12px}#anyway .aw-footer span{font-size:.75rem}#anyway .aw-footer>a:last-child{width:100%;padding-top:8px}}
+@media(min-width:1600px){#anyway .aw-wrap{max-width:1420px}#anyway .aw-hero{gap:100px}#anyway .aw-topic-card{max-width:385px}#anyway .aw-topic-card p{font-size:1.92rem}}
+@media(max-width:1000px){#anyway .aw-wrap{padding-left:30px;padding-right:30px}#anyway .aw-navlinks{gap:16px}#anyway .aw-nav-cta{display:none}#anyway .aw-hero{gap:15px}#anyway .aw-conversation{min-height:420px;padding:25px 12px}#anyway .aw-topic-card{padding:24px;max-width:285px}#anyway .aw-topic-card p{font-size:1.5rem;padding-bottom:74px}#anyway .aw-reply{right:0;bottom:20px;font-size:1.25rem;max-width:210px}#anyway .aw-sticker{width:90px;height:90px;font-size:.75rem;right:2px;top:0}#anyway .aw-teacher{gap:45px}#anyway .aw-price{gap:45px}#anyway .aw-faq{gap:40px}#anyway .aw-format-card{grid-template-columns:minmax(220px,.85fr) minmax(0,1.25fr);gap:24px;padding:23px}#anyway .aw-section{padding-top:75px;padding-bottom:75px}#anyway .aw-contact{padding-top:55px;padding-bottom:50px}}
+@media(max-width:700px){#anyway .aw-wrap{padding-left:22px;padding-right:22px}#anyway .aw-nav{padding:21px 0;gap:20px;align-items:center}#anyway .aw-logo{font-size:1.9rem}#anyway .aw-navlinks{gap:15px;font-size:.8125rem}#anyway .aw-navlinks .aw-desktop{display:none}#anyway .aw-hero{grid-template-columns:1fr;padding-top:35px;padding-bottom:24px;gap:15px}#anyway h1{font-size:clamp(2.7rem,10.8vw,4.5rem);letter-spacing:-.065em;max-width:560px}#anyway .aw-location{font-size:.8125rem;margin-bottom:23px}#anyway .aw-hero-copy>p{font-size:1rem;margin-top:24px;max-width:400px}#anyway .aw-button{padding:16px 22px;font-size:.9375rem;gap:22px}#anyway .aw-conversation{width:100%;max-width:420px;margin:10px auto 0;min-height:405px;padding:35px 22px}#anyway .aw-topic-card{max-width:290px}#anyway .aw-topic-card p{font-size:1.48rem;padding:26px 0 78px}#anyway .aw-reply{right:2px;bottom:15px;font-size:1.15rem;max-width:205px;padding:16px 21px}#anyway .aw-sticker{right:4px;top:4px}#anyway .aw-orbit{inset:15px 5px}#anyway .aw-hero-bottom{font-size:.75rem;gap:15px;padding:18px 0}#anyway .aw-hero-bottom span:last-child{display:none}#anyway .aw-section{padding-top:57px;padding-bottom:57px}#anyway .aw-eyebrow{font-size:.75rem}#anyway h2{font-size:2.35rem}#anyway .aw-section-heading{display:block;margin:20px 0 28px}#anyway .aw-section-heading>p{margin-top:20px;max-width:400px;font-size:.9375rem}#anyway .aw-format-grid{grid-template-columns:1fr;gap:13px}#anyway .aw-format-card{grid-template-columns:1fr;gap:24px;min-height:0;padding:25px}#anyway .aw-step{margin-bottom:28px}#anyway .aw-format-card p{max-width:450px}#anyway .aw-format-visual{margin-left:-10px;width:calc(100% + 20px);padding:14px 12px}#anyway .aw-format-visual span{opacity:1}#anyway .aw-manifesto{margin-top:33px;gap:19px;padding-top:25px;align-items:flex-start}#anyway .aw-manifesto p{font-size:1.2rem}#anyway .aw-manifesto .aw-asterisk{font-size:3.4rem}#anyway .aw-teacher{grid-template-columns:1fr;gap:35px}#anyway .aw-teacher-visual{max-width:360px;width:100%;margin:0 auto;padding:10px 10px 25px}#anyway .aw-photo-frame{aspect-ratio:4/3.7}#anyway .aw-photo-tag{right:0;font-size:1.125rem}#anyway .aw-teacher-copy h2{margin-top:20px}#anyway .aw-fact{font-size:.875rem}#anyway .aw-price{grid-template-columns:1fr;gap:30px}#anyway .aw-ticket{padding:28px}#anyway .aw-pricing-options{gap:9px}#anyway .aw-price-option{min-height:132px;padding:16px}#anyway .aw-price-option strong{font-size:2.35rem}#anyway .aw-reviews-head{align-items:center}#anyway .aw-reviews-track{grid-auto-columns:88vw}#anyway .aw-review-image{min-height:280px}#anyway .aw-faq{grid-template-columns:1fr;gap:28px}#anyway .aw-faq summary{font-size:1rem;padding:20px 0}#anyway .aw-faq details>p{padding-right:15px}#anyway .aw-contact{display:block;padding-top:44px;padding-bottom:36px}#anyway .aw-contact-action{margin-top:28px;max-width:100%;min-width:0}#anyway .aw-contact h2{font-size:2.5rem}#anyway .aw-footer{flex-wrap:wrap;gap:12px}#anyway .aw-footer span{font-size:.75rem}#anyway .aw-footer>a:last-child{width:100%;padding-top:8px}}
 @media(prefers-reduced-motion:reduce){#anyway *,#anyway *::before,#anyway *::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <main id="anyway">
@@ -149,21 +163,21 @@
 <div class="aw-top" id="aw-home">
 <div class="aw-wrap">
 <header class="aw-nav">
-<a class="aw-logo" href="#aw-home" aria-label="Anyway — на главную">anyway<i aria-hidden="true">ᨐ</i></a>
+<a class="aw-logo" href="#aw-home" aria-label="Anyway — на главную">anyway<i aria-hidden="true">ᓚᘏᗢ</i></a>
 <nav class="aw-navlinks" aria-label="Навигация по странице">
 <a href="#aw-format">О клубе</a><a class="aw-desktop" href="#aw-teacher">Преподаватель</a><a href="#aw-price">В клуб</a><a class="aw-desktop" href="#aw-reviews">Отзывы</a><a class="aw-desktop" href="#aw-faq">FAQ</a>
 </nav>
-<a class="aw-nav-cta" href="#aw-contact">Хочу в клуб ↗</a>
+<a class="aw-nav-cta" href="https://t.me/happyanyway?text=Привет!%20Хочу%20узнать%20подробнее%20про%20разговорный%20клуб!%20" target="_blank" rel="noopener noreferrer">Вступить в клуб ↗</a>
 </header>
 <section class="aw-hero" aria-labelledby="aw-title">
 <div class="aw-hero-copy">
 <div class="aw-location">Лимассол, Кипр <span>Встречаемся офлайн</span></div>
-<h1 id="aw-title">Разговорный клуб <span class="aw-highlight">Anyway</span><br>в Лимассоле.<br>Практика со смыслом.</h1>
+<h1 id="aw-title">Разговорный клуб <span class="aw-highlight">Anyway</span><br>в Лимассоле.</h1>
 <p>Место, где английский становится поводом встретиться и поговорить обо всём на свете.</p>
 </div>
 <div class="aw-conversation" aria-label="Пример разговорного вопроса">
 <div class="aw-orbit" aria-hidden="true"></div>
-<div class="aw-topic-card"><div class="aw-topic-top"><span>A little conversation starter</span><span class="aw-asterisk" aria-hidden="true">✳</span></div><p>What would you try if you weren’t afraid of <span class="aw-idiom">falling flat on your face</span>?</p><div class="aw-topic-bottom"><span>Take your time. We’re listening.</span><span aria-hidden="true">♡</span></div></div>
+<div class="aw-topic-card"><div class="aw-topic-top"><span>A little conversation starter</span><span class="aw-asterisk" aria-hidden="true">✳</span></div><p>What would you try if you weren’t afraid of <span class="aw-idiom">blowing it</span>?</p><div class="aw-topic-bottom"><span>Take your time. We’re listening.</span><span aria-hidden="true">♡</span></div></div>
 <div class="aw-sticker" aria-hidden="true">LESS PERFECT.<br>MORE YOU.</div>
 <div class="aw-reply" aria-hidden="true">My English?<br>A work in progress :)</div>
 </div>
@@ -175,21 +189,22 @@
 <div class="aw-eyebrow">Что такое Anyway</div>
 <div class="aw-section-heading"><h2 id="aw-format-title">Меньше репетировать ответы в голове.<br>Больше говорить, слушать и узнавать друг друга.</h2></div>
 <div class="aw-format-grid">
-<article class="aw-format-card"><div class="aw-step"><span>01 / До встречи</span><span>get ready</span></div><h3>Подготовка<br>к встрече</h3><p>У каждой встречи своя тема. Заранее высылаю Quizlet с полезными фразами и небольшое домашнее задание. Можно подготовиться, а можно прийти без подготовки — it’s up to you.</p></article>
-<article class="aw-format-card"><div class="aw-step"><span>02 / Встречаемся</span><span>let’s talk</span></div><h3>Сама<br>встреча</h3><p>Обсуждаем то, что цепляет, делимся историями, идеями и разными точками зрения. А ещё играем в разговорные игры.</p></article>
-<article class="aw-format-card"><div class="aw-step"><span>03 / Закрепляем</span><span>use it</span></div><h3>Новые фразы<br>становятся своими</h3><p>Отрабатываем новые выражения: используем их в речи, встречаем в вопросах и возвращаемся к ним снова, чтобы они действительно запомнились.</p></article>
+<article class="aw-format-card"><div class="aw-format-copy"><div class="aw-step"><span>01 / До встречи</span><span>get ready</span></div><h3>Подготовка<br>к встрече</h3><p>У каждой встречи своя тема. Заранее высылаю Quizlet с полезными фразами и небольшое домашнее задание. Можно подготовиться, а можно прийти без подготовки — it’s up to you.</p></div><button class="aw-format-visual" type="button" data-aw-lightbox="https://i.ibb.co/spnSZbJc/image.png" aria-label="Открыть иллюстрацию к подготовке крупнее"><img src="https://i.ibb.co/spnSZbJc/image.png" alt="Подготовка к встрече" loading="lazy"><span>Увеличить ↗</span></button></article>
+<article class="aw-format-card"><div class="aw-format-copy"><div class="aw-step"><span>02 / Встречаемся</span><span>let’s talk</span></div><h3>Сама<br>встреча</h3><p>Обсуждаем то, что цепляет, делимся историями, идеями и разными точками зрения. А ещё играем в разговорные игры.</p></div><button class="aw-format-visual" type="button" data-aw-lightbox="https://i.ibb.co/219jF9jy/image.png" aria-label="Открыть иллюстрацию о встрече крупнее"><img src="https://i.ibb.co/219jF9jy/image.png" alt="Разговорная встреча" loading="lazy"><span>Увеличить ↗</span></button></article>
+<article class="aw-format-card"><div class="aw-format-copy"><div class="aw-step"><span>03 / Закрепляем</span><span>use it</span></div><h3>Новые фразы<br>становятся своими</h3><p>Отрабатываем новые выражения: используем их в речи, встречаем в вопросах и возвращаемся к ним снова, чтобы они действительно запомнились.</p></div><button class="aw-format-visual" type="button" data-aw-lightbox="https://i.ibb.co/v4vNWK10/image.png" aria-label="Открыть иллюстрацию о новых выражениях крупнее"><img src="https://i.ibb.co/v4vNWK10/image.png" alt="Закрепление новых выражений" loading="lazy"><span>Увеличить ↗</span></button></article>
 </div>
+<dialog class="aw-lightbox" data-aw-lightbox-dialog><button class="aw-lightbox-close" type="button" data-aw-lightbox-close aria-label="Закрыть">×</button><img data-aw-lightbox-image alt="Иллюстрация в полном размере"></dialog>
 <div class="aw-manifesto"><span class="aw-asterisk" aria-hidden="true">✳</span><p>Необязательно знать все слова,<br>чтобы тебе было что сказать.</p></div>
 </section>
 <section id="aw-teacher" class="aw-teacher-shell" aria-labelledby="aw-teacher-title">
 <div class="aw-wrap aw-section aw-teacher">
-<div class="aw-teacher-visual"><div class="aw-photo-frame"><div class="aw-photo-placeholder" data-aw-photo-placeholder><span class="aw-initial" aria-hidden="true">a.</span><p>Здесь будет настоящее<br>фото преподавателя</p></div><img data-aw-photo hidden alt="Преподаватель клуба Anyway" loading="lazy"></div><div class="aw-photo-tag">Your friendly English person ♡</div></div>
-<div class="aw-teacher-copy"><div class="aw-eyebrow">Кто ведёт встречи</div><h2 id="aw-teacher-title">Приятно<br>познакомиться!</h2><p data-aw-teacher-bio>Меня зовут Аня. Я преподаватель с опытом 7 лет. Я люблю вести разговорные клубы, потому что английский и социализация — мои любимые вещи. Мне нравится слушать вас и помогать.</p><div class="aw-fact"><strong>Опыт</strong><span data-aw-teacher-experience>7 лет преподавания</span></div><div class="aw-fact"><strong>Английский</strong><span data-aw-teacher-education>CAE Grade A · уровень C2</span></div><div class="aw-fact"><strong>Квалификация</strong><span>Сертификат TESOL · педагогическое образование</span></div></div>
+<div class="aw-teacher-visual"><div class="aw-photo-frame"><div class="aw-photo-placeholder" data-aw-photo-placeholder><span class="aw-initial" aria-hidden="true">a.</span><p>Фото временно не загрузилось</p></div><img data-aw-photo alt="Аня — преподаватель клуба Anyway" loading="eager"></div><div class="aw-photo-tag">Your friendly English person ♡</div></div>
+<div class="aw-teacher-copy"><div class="aw-eyebrow">Кто ведёт встречи</div><h2 id="aw-teacher-title">Приятно<br>познакомиться!</h2><p data-aw-teacher-bio>Меня зовут Аня. Я — мама котиков, книжный червь и преподаватель английского уже 7 лет. Обожаю вести разговорные клубы, потому что английский и социализация — мои любимые вещи. Мне нравится слушать вас и помогать.</p><div class="aw-fact"><strong>Опыт</strong><span data-aw-teacher-experience>7 лет преподавания</span></div><div class="aw-fact"><strong>Английский</strong><span data-aw-teacher-education>CAE Grade A · уровень C2</span></div><div class="aw-fact"><strong>Квалификация</strong><span>Сертификат TESOL · педагогическое образование</span></div></div>
 </div>
 </section>
 <section id="aw-price" class="aw-wrap aw-section aw-price" aria-labelledby="aw-price-title">
 <div class="aw-price-copy"><div class="aw-eyebrow">Присоединиться к клубу</div><h2 id="aw-price-title">Твой следующий<br>«let’s meet».</h2><p>Выбраться из привычного круга, поговорить по-английски и познакомиться с людьми в своём городе.</p></div>
-<div class="aw-ticket"><div class="aw-ticket-head"><span>Встреча Anyway</span><span>in real life</span></div><ul class="aw-ticket-list"><li>Практика разговорного английского</li><li>Живое общение в Лимассоле</li><li>Материалы для встречи</li><li>Новые фразы в Quizlet</li><li>Новые знакомства</li></ul><a class="aw-button" href="#aw-contact">Как присоединиться <span class="aw-arrow" aria-hidden="true">↗</span></a></div>
+<div class="aw-ticket"><div class="aw-ticket-head"><span>Встреча Anyway</span><span>in real life</span></div><div class="aw-pricing-options" aria-label="Стоимость участия"><div class="aw-price-option"><span>Одна встреча</span><strong>€20</strong></div><div class="aw-price-option"><span>Абонемент на месяц</span><strong>€70</strong><small>4 встречи</small></div></div><ul class="aw-ticket-list"><li>Практика разговорного английского</li><li>Живое общение в Лимассоле</li><li>Материалы для встречи</li><li>Новые фразы в Quizlet</li><li>Новые знакомства</li></ul><a class="aw-button" href="https://t.me/happyanyway?text=Привет!%20Хочу%20узнать%20подробнее%20про%20разговорный%20клуб!%20" target="_blank" rel="noopener noreferrer">Как присоединиться <span class="aw-arrow" aria-hidden="true">↗</span></a></div>
 </section>
 <section id="aw-reviews" class="aw-reviews-shell" aria-labelledby="aw-reviews-title">
 <div class="aw-wrap aw-section"><div class="aw-eyebrow">Голоса клуба</div><div class="aw-reviews-head"><h2 id="aw-reviews-title">А как это —<br>быть в Anyway?</h2><div class="aw-review-controls" aria-label="Переключить отзывы"><button class="aw-review-arrow" type="button" data-aw-review-prev aria-label="Предыдущий отзыв">←</button><button class="aw-review-arrow" type="button" data-aw-review-next aria-label="Следующий отзыв">→</button></div></div><div class="aw-reviews-track" data-aw-reviews><div class="aw-review-image aw-review-placeholder"><div><strong>Здесь появятся отзывы</strong>Добавьте ссылки на изображения отзывов в списке reviewImages внизу файла.</div></div></div></div>
@@ -205,7 +220,7 @@
 <details><summary>Как записаться и оплатить встречу?</summary><p data-aw-faq-payment>Напишите мне в личные сообщения по ссылке ниже — я расскажу о ближайшей встрече и оплате.</p></details>
 </div>
 </section>
-<section id="aw-contact" class="aw-contact-shell" aria-labelledby="aw-contact-title"><div class="aw-wrap"><div class="aw-contact"><div><div class="aw-eyebrow" style="margin-bottom:20px">Your people. Your English.</div><h2 id="aw-contact-title">Начнём с «hello»?</h2><p>У английского появляется совсем другой смысл,<br>когда есть с кем на нём говорить.</p></div><div class="aw-contact-action"><a class="aw-button" data-aw-contact aria-disabled="true" role="link">Добавим ссылку для записи <span class="aw-arrow" aria-hidden="true">↗</span></a><p data-aw-contact-note>Здесь будет Telegram или другой контакт клуба</p></div></div><footer class="aw-footer"><a class="aw-logo" href="#aw-home">anyway<i aria-hidden="true">ᨐ</i></a><span>Разговорный клуб · Лимассол, Кипр</span><a href="#aw-home">Back to the top ↑</a></footer></div></section>
+<section id="aw-contact" class="aw-contact-shell" aria-labelledby="aw-contact-title"><div class="aw-wrap"><div class="aw-contact"><div><div class="aw-eyebrow" style="margin-bottom:20px">Your people. Your English.</div><h2 id="aw-contact-title">Начнём с «hello»?</h2><p>У английского появляется совсем другой смысл,<br>когда есть с кем на нём говорить.</p></div><div class="aw-contact-action"><a class="aw-button" data-aw-contact href="https://t.me/happyanyway?text=Привет!%20Хочу%20узнать%20подробнее%20про%20разговорный%20клуб!%20" target="_blank" rel="noopener noreferrer">Вступить в клуб <span class="aw-arrow" aria-hidden="true">↗</span></a><p data-aw-contact-note>Напишите, чтобы узнать о ближайшей встрече</p></div></div><footer class="aw-footer"><a class="aw-logo" href="#aw-home">anyway<i aria-hidden="true">ᓚᘏᗢ</i></a><span>Разговорный клуб · Лимассол, Кипр</span><a href="#aw-home">Back to the top ↑</a></footer></div></section>
 </main>
 <script>
 (function(){
@@ -217,11 +232,16 @@
    Отзывы: загрузите изображения в GitHub и добавьте их прямые ссылки в reviewImages.
 */
 const ANYWAY = {
-  teacherName: '', teacherBio: '', teacherExperience: '', teacherEducation: '', teacherPhoto: '',
+  teacherName: 'Аня', teacherBio: '', teacherExperience: '', teacherEducation: '', teacherPhoto: 'https://i.ibb.co/B5qprskF/photo-2026-09-07-22-11-25.jpg',
   price: '', priceUnit: 'за одну встречу',
   location: '', schedule: '', durationAndGroup: '',
-  contactUrl: '', contactLabel: 'Написать и записаться', contactNote: '',
-  reviewImages: [],
+  contactUrl: 'https://t.me/happyanyway?text=Привет!%20Хочу%20узнать%20подробнее%20про%20разговорный%20клуб!%20', contactLabel: 'Вступить в клуб', contactNote: 'Напишите, чтобы узнать о ближайшей встрече',
+  reviewImages: [
+    'https://i.ibb.co/MDXXg80N/photo-2025-05-06-09-38-33.jpg',
+    'https://i.ibb.co/2Y0gb13s/photo-2025-05-06-09-38-58.jpg',
+    'https://i.ibb.co/Qj9skQ6J/photo-2025-05-06-09-39-06.jpg',
+    'https://i.ibb.co/s9mTMfxJ/photo-2025-06-19-22-29-42.jpg'
+  ],
   faq: {level: '', anxiety: '', alone: '', location: '', preparation: '', payment: ''}
 };
 const root=document.getElementById('anyway');
@@ -233,7 +253,7 @@ if(ANYWAY.price)put('[data-aw-price-unit]',ANYWAY.priceUnit);
 for(const [key,value] of Object.entries(ANYWAY.faq))put('[data-aw-faq-'+key+']',value);
 function safeUrl(value){try{const url=new URL(value);return url.protocol==='https:'?url.href:null;}catch{return null;}}
 const photo=safeUrl(ANYWAY.teacherPhoto);
-if(photo){const img=root.querySelector('[data-aw-photo]');img.addEventListener('load',()=>{img.hidden=false;root.querySelector('[data-aw-photo-placeholder]').hidden=true;});img.src=photo;img.alt=ANYWAY.teacherName?ANYWAY.teacherName+' — преподаватель клуба Anyway':'Преподаватель клуба Anyway';}
+if(photo){const img=root.querySelector('[data-aw-photo]');const placeholder=root.querySelector('[data-aw-photo-placeholder]');img.hidden=false;img.addEventListener('load',()=>{placeholder.hidden=true;});img.addEventListener('error',()=>{img.hidden=true;placeholder.hidden=false;});img.src=photo;img.alt=ANYWAY.teacherName?ANYWAY.teacherName+' — преподаватель клуба Anyway':'Преподаватель клуба Anyway';}
 const contact=safeUrl(ANYWAY.contactUrl);
 if(contact){const el=root.querySelector('[data-aw-contact]');el.href=contact;el.removeAttribute('aria-disabled');el.removeAttribute('role');el.textContent=ANYWAY.contactLabel+' ↗';el.target='_blank';el.rel='noopener noreferrer';put('[data-aw-contact-note]',ANYWAY.contactNote||'Напишите, чтобы узнать о ближайшей встрече');}
 const reviewImages=ANYWAY.reviewImages.map(safeUrl).filter(Boolean);
@@ -244,6 +264,11 @@ const next=root.querySelector('[data-aw-review-next]');
 const moveReviews=direction=>reviewTrack.scrollBy({left:direction*(reviewTrack.firstElementChild?.getBoundingClientRect().width||360),behavior:'smooth'});
 prev.addEventListener('click',()=>moveReviews(-1));next.addEventListener('click',()=>moveReviews(1));
 if(reviewImages.length<2){prev.disabled=true;next.disabled=true;}
+const lightbox=root.querySelector('[data-aw-lightbox-dialog]');
+const lightboxImage=root.querySelector('[data-aw-lightbox-image]');
+root.querySelectorAll('[data-aw-lightbox]').forEach(button=>button.addEventListener('click',()=>{lightboxImage.src=button.dataset.awLightbox;lightboxImage.alt=button.querySelector('img')?.alt||'Иллюстрация в полном размере';if(typeof lightbox.showModal==='function')lightbox.showModal();else window.open(button.dataset.awLightbox,'_blank','noopener');}));
+root.querySelector('[data-aw-lightbox-close]').addEventListener('click',()=>lightbox.close());
+lightbox.addEventListener('click',event=>{if(event.target===lightbox)lightbox.close();});
 root.querySelectorAll('a[href^="#aw-"]').forEach(link=>link.addEventListener('click',event=>{const target=root.querySelector(link.getAttribute('href'));if(!target)return;event.preventDefault();target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
 })();
 </script>
