@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff5f0">
+<meta name="robots" content="noindex, nofollow">
+<title>Дневник настроения</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6a593'/%3E%3Cpath d='M18 26l4-10 6 7h8l6-7 4 10' fill='none' stroke='%233b2a2a' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='34' r='2.5' fill='%233b2a2a'/%3E%3Ccircle cx='38' cy='34' r='2.5' fill='%233b2a2a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/app.css">
+<script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+<script src="./config.js"></script>
+</head>
+<body>
+<div id="app" class="app">
+  <div class="boot">
+    <div class="boot-cat" aria-hidden="true"></div>
+    <p>Открываю дневник…</p>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Разделы"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
