@@ -372,6 +372,6 @@ export async function handle(action, p) {
 }
 
 export function resetDemo() {
-  localStorage.removeItem(KEY);
+  try { localStorage.removeItem(KEY); } catch { /* ignore */ }
   state = null;
 }

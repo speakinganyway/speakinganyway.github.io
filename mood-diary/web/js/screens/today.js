@@ -59,7 +59,7 @@ export async function render({ params, S, go, primary }) {
     saved = snapshot(entry);
     draft = structuredClone(saved);
     restored = false;
-    localStorage.removeItem(DRAFT(day));
+    try { localStorage.removeItem(DRAFT(day)); } catch { /* ignore */ }
     if (isToday) S.entry = entry;
     haptic('success');
     toast(['Записала 🐾', 'Мур, сохранила 🐈', 'Готово ✨', 'Спасибо, что записываешь 🤍'][Math.floor(Math.random() * 4)]);
@@ -174,7 +174,7 @@ export async function render({ params, S, go, primary }) {
     type: 'button', class: 'btn ghost', onclick: async () => {
       if (!(await confirmBox('Удалить запись за этот день? Она полежит в корзине 30 дней.'))) return;
       await call('entry.delete', { id: entry.id });
-      localStorage.removeItem(DRAFT(day));
+      try { localStorage.removeItem(DRAFT(day)); } catch { /* ignore */ }
       if (isToday) S.entry = null;
       toast('Запись в корзине');
       go('today', { day }, { replace: true });

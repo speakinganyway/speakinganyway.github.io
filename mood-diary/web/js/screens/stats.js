@@ -44,7 +44,7 @@ const daysList = (from, to) => { const out = []; for (let d = from; d <= to; d =
 
 export async function render({ params, S, go }) {
   const today = S.today;
-  const period = params.period || localStorage.getItem('mood-stats-period') || 'week';
+  const period = params.period || (() => { try { return localStorage.getItem('mood-stats-period'); } catch { return null; } })() || 'week';
   const anchor = params.anchor || today;
   const [from, to] = bounds(period, anchor);
   const lastDay = to > today ? today : to;
@@ -54,7 +54,7 @@ export async function render({ params, S, go }) {
   const head = h('div', { class: 'stack' },
     demo ? h('span', { class: 'demo-pill' }, 'Демо-режим · данные тестовые') : null,
     h('h1', { class: 'page-title' }, 'Статистика'),
-    segmented(PERIODS, period, (p) => { localStorage.setItem('mood-stats-period', p); go('stats', { period: p, anchor }); }, 'Период'),
+    segmented(PERIODS, period, (p) => { try { localStorage.setItem('mood-stats-period', p); } catch { /* ignore */ } go('stats', { period: p, anchor }); }, 'Период'),
     h('div', { class: 'daynav' },
       h('button', { class: 'icon-btn', 'aria-label': 'Раньше', onclick: () => go('stats', { period, anchor: shift(period, anchor, -1) }) }, icon('left')),
       h('div', { class: 'label' }, periodLabel(period, from, to, today)),
@@ -168,7 +168,7 @@ export async function render({ params, S, go }) {
         const btn = [...pickerBox.children].find((b) => b.dataset.id === dropped);
         btn?.setAttribute('aria-pressed', 'false');
       }
-      localStorage.setItem(PICK_KEY, JSON.stringify(picked));
+      try { localStorage.setItem(PICK_KEY, JSON.stringify(picked)); } catch { /* ignore */ }
       drawLines();
     }, { 'data-id': m.id }));
   }
