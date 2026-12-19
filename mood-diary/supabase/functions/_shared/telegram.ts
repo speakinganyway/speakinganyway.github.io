@@ -1,4 +1,4 @@
-import { BOT_TOKEN, WEBAPP_URL } from './env.ts';
+import { BOT_TOKEN, webAppUrl } from './env.ts';
 
 const API = () => `https://api.telegram.org/bot${BOT_TOKEN}`;
 
@@ -25,8 +25,7 @@ export async function tg<T = any>(method: string, params: Record<string, unknown
 export type Button = { text: string; callback_data?: string; web_app?: { url: string }; url?: string };
 
 export function appButton(text: string, screen = ''): Button {
-  const url = WEBAPP_URL + (screen ? `/?screen=${encodeURIComponent(screen)}` : '/');
-  return { text, web_app: { url } };
+  return { text, web_app: { url: webAppUrl(screen) } };
 }
 
 export async function send(chatId: number, text: string, buttons?: Button[][]) {

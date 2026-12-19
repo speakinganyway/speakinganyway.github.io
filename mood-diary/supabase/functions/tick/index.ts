@@ -1,13 +1,13 @@
 // Раз в минуту (pg_cron): напоминания с повторами, ежедневная проверка сигналов,
 // недельный анализ, а также автоматическая настройка вебхука и меню бота.
-import { ANTHROPIC_API_KEY, BOT_TOKEN, db, json, sha256hex, SUPABASE_URL, WEBAPP_URL, webhookSecret } from '../_shared/env.ts';
+import { ANTHROPIC_API_KEY, BOT_TOKEN, db, json, sha256hex, SUPABASE_URL, WEBAPP_URL, webAppUrl, webhookSecret } from '../_shared/env.ts';
 import { appButton, del, send, tg } from '../_shared/telegram.ts';
 import { hmToMinutes, localNow, zonedToUtc } from '../_shared/time.ts';
 import { pickText } from '../_shared/texts.ts';
 import { evaluateAlerts, generateInsight, getEntry, getMedLog, getUser, loadMetrics, type User } from '../_shared/core.ts';
 import { afterPrompt, medMetric, medPrompt } from '../_shared/medflow.ts';
 
-const SETUP_VERSION = '3';
+const SETUP_VERSION = '4';
 
 async function ensureBotSetup() {
   if (!BOT_TOKEN || !WEBAPP_URL) return;
@@ -32,7 +32,7 @@ async function ensureBotSetup() {
       { command: 'help', description: 'Как пользоваться' },
     ],
   });
-  await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Дневник', web_app: { url: WEBAPP_URL + '/' } } });
+  await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Дневник', web_app: { url: webAppUrl() } } });
   await tg('setMyShortDescription', { short_description: 'Мягкий дневник настроения, сна и таблеток 🐈' });
   await tg('setMyDescription', {
     description: 'Личный дневник настроения: ежедневные записи, таблетки с замером самочувствия до и после, статистика и бережные напоминания. 🐈',
