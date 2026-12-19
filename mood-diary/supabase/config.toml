@@ -1,0 +1,15 @@
+# Настройки для Supabase CLI (supabase functions deploy).
+# Все три функции сами проверяют, кто к ним пришёл:
+#   api  — подпись Telegram initData (или личный токен для Apple Health),
+#   bot  — секретный заголовок вебхука Telegram,
+#   tick — секрет из app_config.cron_secret.
+# Поэтому JWT Supabase им не нужен.
+
+[functions.api]
+verify_jwt = false
+
+[functions.bot]
+verify_jwt = false
+
+[functions.tick]
+verify_jwt = false
