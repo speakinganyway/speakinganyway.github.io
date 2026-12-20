@@ -110,42 +110,55 @@ export async function render({ params, S, go, primary }) {
     }));
   }
 
-  // ── события ──
-  const chipsWrap = h('div', { class: 'chips' });
-  const renderChips = () => {
-    clear(chipsWrap);
-    for (const t of S.tags) {
-      chipsWrap.append(chip([t.emoji, t.name].filter(Boolean).join(' '), draft.tag_ids.includes(t.id), (on) => {
-        draft.tag_ids = on ? [...draft.tag_ids, t.id] : draft.tag_ids.filter((x) => x !== t.id);
-        changed();
-      }));
-    }
-    chipsWrap.append(h('button', { type: 'button', class: 'chip add', onclick: addTag }, icon('plus', { width: 16, height: 16 }), 'Своё'));
-  };
-  function addTag() {
-    let emoji = '';
-    openSheet((close) => {
-      const input = h('input', { class: 'input', placeholder: 'Например: Терапия', maxlength: '40', enterkeyhint: 'done' });
-      const submit = async () => {
-        const name = input.value.trim();
-        if (!name) return toast('Напиши название', { error: true });
-        try {
-          const { tag } = await call('tag.save', { tag: { name, emoji } });
-          S.tags.push(tag);
-          draft.tag_ids.push(tag.id);
-          renderChips();
+  // ── события и «тревожные звоночки» ──
+  // kind: 'event' — «Что было сегодня», 'down' / 'up' — признаки спада / подъёма
+  const kindOf = (t) => t.kind ?? 'event';
+  function chipGroup(kind, newTitle, placeholder) {
+    const wrap = h('div', { class: 'chips' });
+    const render = () => {
+      clear(wrap);
+      for (const t of S.tags.filter((x) => kindOf(x) === kind)) {
+        wrap.append(chip([t.emoji, t.name].filter(Boolean).join(' '), draft.tag_ids.includes(t.id), (on) => {
+          draft.tag_ids = on ? [...draft.tag_ids, t.id] : draft.tag_ids.filter((x) => x !== t.id);
           changed();
-          close();
-        } catch (e) { toast(e.message, { error: true }); }
-      };
-      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
-      return h('div', { class: 'stack' }, h('h2', null, 'Новое событие'),
-        h('label', { class: 'field' }, h('span', null, 'Название'), input),
-        h('div', { class: 'field' }, h('span', null, 'Значок'), emojiPicker('', (e) => { emoji = e; })),
-        h('button', { class: 'btn block', onclick: submit }, 'Добавить'));
-    });
+        }));
+      }
+      wrap.append(h('button', { type: 'button', class: 'chip add', onclick: add }, icon('plus', { width: 16, height: 16 }), 'Своё'));
+    };
+    function add() {
+      let emoji = '';
+      openSheet((close) => {
+        const input = h('input', { class: 'input', placeholder, maxlength: '40', enterkeyhint: 'done' });
+        const submit = async () => {
+          const name = input.value.trim();
+          if (!name) return toast('Напиши название', { error: true });
+          try {
+            const { tag } = await call('tag.save', { tag: { name, emoji, kind } });
+            S.tags.push(tag);
+            draft.tag_ids.push(tag.id);
+            render();
+            changed();
+            close();
+          } catch (e) { toast(e.message, { error: true }); }
+        };
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+        return h('div', { class: 'stack' }, h('h2', null, newTitle),
+          h('label', { class: 'field' }, h('span', null, 'Название'), input),
+          h('div', { class: 'field' }, h('span', null, 'Значок'), emojiPicker('', (e) => { emoji = e; })),
+          h('button', { class: 'btn block', onclick: submit }, 'Добавить'));
+      });
+    }
+    render();
+    return wrap;
   }
-  renderChips();
+  const chipsWrap = chipGroup('event', 'Новое событие', 'Например: Терапия');
+  const downWrap = chipGroup('down', 'Новый признак спада', 'Например: Всё раздражает');
+  const upWrap = chipGroup('up', 'Новый признак подъёма', 'Например: Не могу усидеть');
+  const signsCard = h('section', { class: 'card', 'aria-label': 'Тревожные звоночки' },
+    h('div', { class: 'card-head' }, h('h2', null, 'Тревожные звоночки')),
+    h('p', { class: 'small muted', style: { marginBottom: '10px' } }, 'Отметь, что заметила в себе. Если признаков спада много несколько дней подряд, я подскажу.'),
+    h('p', { class: 'bold', style: { margin: '4px 0 8px' } }, 'Спад'), downWrap,
+    h('p', { class: 'bold', style: { margin: '14px 0 8px' } }, 'Подъём'), upWrap);
 
   // ── заметка ──
   const note = h('textarea', {
@@ -188,6 +201,7 @@ export async function render({ params, S, go, primary }) {
     signalsBox,
     metricsCard,
     h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', null, 'Что было сегодня')), chipsWrap),
+    signsCard,
     h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', null, 'Заметки')), note),
     status,
     saveBar,

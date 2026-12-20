@@ -2,7 +2,7 @@
 // Нужен, чтобы посмотреть и потрогать приложение без Telegram и сервера.
 import { computeSignals } from './signals.js';
 
-const KEY = 'mood-diary-demo-v1';
+const KEY = 'mood-diary-demo-v2';
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now());
 const nowIso = () => new Date().toISOString();
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Moscow';
@@ -41,6 +41,12 @@ const METRICS = [
 ];
 const TAGS = [['Прогулка', '🚶‍♀️'], ['Спорт', '🧘‍♀️'], ['Друзья', '👯‍♀️'], ['Работа', '💻'], ['Ссора', '⛈'], ['Обнимашки', '🤍'],
   ['Солнце', '☀️'], ['Кофе', '☕'], ['Алкоголь', '🍷'], ['Месячные', '🩸'], ['Болею', '🤒'], ['Поздно легла', '🦉']];
+// «Тревожные звоночки»: [название, значок, kind, role]
+const SIGNS = [['Плаксивость', '😢', 'down'], ['Ничего не радует', '🫥', 'down'], ['Апатия', '😶', 'down'],
+  ['Нет сил встать', '🛌', 'down'], ['Не хочу никого видеть', '🚪', 'down'], ['Чувство вины', '🌧', 'down'],
+  ['Нет аппетита', '🍽', 'down'], ['Заедаю', '🍫', 'down'], ['Не хочется существовать', '🕳', 'down', 'crisis'],
+  ['Не хочется спать', '🌙', 'up'], ['Много трачу', '💸', 'up'], ['Куча планов', '🚀', 'up'],
+  ['Говорю без остановки', '🗣', 'up'], ['Рискую', '🎢', 'up']];
 
 const NOTES = [
   'Гуляли у моря, было очень спокойно.', 'Тяжело вставать, весь день как в вате.', 'Встретилась с Олей, болтали три часа!',
@@ -61,7 +67,12 @@ function seed() {
     min_label: minL, max_label: maxL, unit: kind === 'number' ? 'ч' : '', polarity, role,
     context: role === 'sleepiness' ? 'med' : 'daily', sort: i, archived: role === 'crisis', deleted_at: null,
   }));
-  const tags = TAGS.map(([name, emoji], i) => ({ id: uuid(), name, emoji, sort: i, deleted_at: null }));
+  const tags = [
+    ...TAGS.map(([name, emoji], i) => ({ id: uuid(), name, emoji, kind: 'event', role: '', sort: i, deleted_at: null })),
+    ...SIGNS.map(([name, emoji, kind, role = ''], i) => ({ id: uuid(), name, emoji, kind, role, sort: i, deleted_at: null })),
+  ];
+  const downSigns = tags.filter((t) => t.kind === 'down' && !t.role).map((t) => t.id);
+  const upSigns = tags.filter((t) => t.kind === 'up').map((t) => t.id);
   const M = Object.fromEntries(metrics.map((m) => [m.role, m.id]));
   const T = Object.fromEntries(tags.map((t) => [t.name, t.id]));
   const today = diaryDay();
@@ -87,6 +98,9 @@ function seed() {
     if (r() < 0.06) dayTags.push(T['Алкоголь']);
     if (i % 28 < 5) dayTags.push(T['Месячные']);
     if (r() < 0.15) dayTags.push(T['Поздно легла']);
+    const nDown = i > 26 && i < 40 ? 3 + Math.floor(r() * 4) : r() < 0.3 ? 1 : 0;
+    for (const id of [...downSigns].sort(() => r() - 0.5).slice(0, nDown)) dayTags.push(id);
+    if (i < 6 && r() < 0.6) dayTags.push(upSigns[Math.floor(r() * upSigns.length)]);
     let mood = base + (r() - 0.5) * 1.8;
     if (dayTags.includes(T['Прогулка'])) mood += 0.9;
     if (dayTags.includes(T['Друзья'])) mood += 0.7;
@@ -171,7 +185,7 @@ const delay = (ms = 120) => new Promise((r) => setTimeout(r, ms));
 function signals() {
   const s = load();
   return computeSignals({
-    metrics: active(s.metrics), entries: active(s.entries), meds: active(s.meds), health: s.health,
+    metrics: active(s.metrics), tags: active(s.tags), entries: active(s.entries), meds: active(s.meds), health: s.health,
     today: diaryDay(), settings: s.user.settings,
   });
 }
@@ -301,11 +315,12 @@ export async function handle(action, p) {
       if (!p.tag.name?.trim()) err('Нужно название');
       if (p.tag.id) {
         const t = s.tags.find((x) => x.id === p.tag.id);
-        Object.assign(t, { name: p.tag.name, emoji: p.tag.emoji });
+        Object.assign(t, { name: p.tag.name, emoji: p.tag.emoji }, ['event', 'down', 'up'].includes(p.tag.kind) ? { kind: p.tag.kind } : {});
         save();
         return { tag: t };
       }
-      const t = { id: uuid(), name: p.tag.name, emoji: p.tag.emoji || '', sort: Math.max(0, ...s.tags.map((x) => x.sort)) + 1, deleted_at: null };
+      const kind = ['event', 'down', 'up'].includes(p.tag.kind) ? p.tag.kind : 'event';
+      const t = { id: uuid(), name: p.tag.name, emoji: p.tag.emoji || '', kind, role: '', sort: Math.max(0, ...s.tags.map((x) => x.sort)) + 1, deleted_at: null };
       s.tags.push(t);
       save();
       return { tag: t };

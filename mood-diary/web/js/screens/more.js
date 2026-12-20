@@ -24,7 +24,7 @@ async function saveSettings(S, patch, extra = {}) {
 
 export async function render(ctx) {
   const sub = ctx.name.split('/')[1] || '';
-  const fn = { '': home, reminders, metrics, metric: metricEdit, tags, trusted, health, ai, trash, about }[sub] ?? home;
+  const fn = { '': home, reminders, metrics, metric: metricEdit, tags, signs, trusted, health, ai, trash, about }[sub] ?? home;
   return await fn(ctx);
 }
 
@@ -40,6 +40,7 @@ function home({ S, go }) {
         item({ ico: 'bell', title: 'Напоминания', sub: paused ? 'На паузе до конца дня' : `Таблетка ${s.meds.enabled ? s.meds.time : 'выкл'} · дневник ${s.diary.enabled ? s.diary.time : 'выкл'}`, onclick: open('reminders') }),
         item({ ico: 'list', title: 'Пункты дневника', sub: 'Шкалы, числа, да/нет — добавить и настроить', onclick: open('metrics') }),
         item({ ico: 'tag', title: 'События', sub: 'Прогулка, ссора, кофе… — для поиска закономерностей', onclick: open('tags') }),
+        item({ ico: 'tag', title: 'Тревожные звоночки', sub: 'Признаки спада и подъёма — отмечать и замечать вовремя', onclick: open('signs') }),
       ),
       h('div', { class: 'list' },
         item({ ico: 'heart', title: 'Близкий человек', sub: S.user.trusted ? `${S.user.trusted.first_name ?? 'Подключён'} · сигналы ${s.alerts.enabled ? 'включены' : 'выключены'}` : 'Сообщить, если всё совсем непросто', onclick: open('trusted') }),
@@ -229,8 +230,15 @@ function metricEdit({ params, S, back, primary }) {
   };
 }
 
-// ───────────── события (теги) ─────────────
-function tags({ S, refresh }) {
+// ───────────── события и тревожные звоночки (теги) ─────────────
+const KIND_TEXT = {
+  event: { one: 'Событие', add: 'Добавить событие', fresh: 'Новое событие', trash: 'Событие в корзине' },
+  down: { one: 'Признак спада', add: 'Добавить признак спада', fresh: 'Новый признак спада', trash: 'Признак в корзине' },
+  up: { one: 'Признак подъёма', add: 'Добавить признак подъёма', fresh: 'Новый признак подъёма', trash: 'Признак в корзине' },
+};
+
+function tagList(S, refresh, kind) {
+  const txt = KIND_TEXT[kind];
   const edit = (t) => {
     let emoji = t?.emoji ?? '';
     openSheet((close) => {
@@ -238,14 +246,15 @@ function tags({ S, refresh }) {
       const submit = async () => {
         if (!inp.value.trim()) return toast('Напиши название', { error: true });
         try {
-          await call('tag.save', { tag: { id: t?.id, name: inp.value.trim(), emoji } });
+          await call('tag.save', { tag: { id: t?.id, name: inp.value.trim(), emoji, kind } });
           await reloadBase();
           close();
           refresh();
         } catch (e) { toast(e.message, { error: true }); }
       };
       inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
-      return h('div', { class: 'stack' }, h('h2', null, t ? 'Событие' : 'Новое событие'),
+      return h('div', { class: 'stack' }, h('h2', null, t ? txt.one : txt.fresh),
+        t?.role === 'crisis' ? h('p', { class: 'small muted' }, 'Это кризисный признак: если его отметить, бот сразу бережно напишет тебе и близкому (если он подключён).') : null,
         h('label', { class: 'field' }, h('span', null, 'Название'), inp),
         h('div', { class: 'field' }, h('span', null, 'Значок'), emojiPicker(emoji, (e) => { emoji = e; })),
         h('button', { class: 'btn block', onclick: submit }, 'Сохранить'),
@@ -254,16 +263,30 @@ function tags({ S, refresh }) {
             await call('tag.delete', { id: t.id });
             await reloadBase();
             close();
-            toast('Событие в корзине');
+            toast(txt.trash);
             refresh();
           },
         }, 'Удалить') : null);
     });
   };
   const box = h('div', { class: 'list' });
-  for (const t of S.tags) box.append(item({ emoji: t.emoji || '•', title: t.name, onclick: () => edit(t) }));
-  box.append(item({ ico: 'plus', title: 'Добавить событие', onclick: () => edit(null) }));
-  return { el: page('События', 'Отмечай их в дневнике — со временем станет видно, что поднимает настроение, а что выбивает.', box) };
+  for (const t of S.tags.filter((x) => (x.kind ?? 'event') === kind)) {
+    box.append(item({ emoji: t.emoji || '•', title: t.name, sub: t.role === 'crisis' ? 'кризисный признак' : undefined, onclick: () => edit(t) }));
+  }
+  box.append(item({ ico: 'plus', title: txt.add, onclick: () => edit(null) }));
+  return box;
+}
+
+function tags({ S, refresh }) {
+  return { el: page('События', 'Отмечай их в дневнике — со временем станет видно, что поднимает настроение, а что выбивает.', tagList(S, refresh, 'event')) };
+}
+
+function signs({ S, refresh }) {
+  return {
+    el: page('Тревожные звоночки', 'Признаки, которые ты замечаешь в себе. Если признаков спада 5 и больше три дня подряд, бот напишет тебе и близкому (если он подключён).',
+      h('p', { class: 'bold', style: { margin: '6px 0 8px' } }, 'Спад'), tagList(S, refresh, 'down'),
+      h('p', { class: 'bold', style: { margin: '16px 0 8px' } }, 'Подъём'), tagList(S, refresh, 'up')),
+  };
 }
 
 // ───────────── близкий человек ─────────────
@@ -380,7 +403,7 @@ async function trash({ refresh }) {
     ['entry', 'Записи дневника', data.entries, (x) => `Запись за ${fmtDayShort(x.day)}`, (x) => x.note ? x.note.slice(0, 60) : `${Object.keys(x.vals ?? {}).length} ${plural(Object.keys(x.vals ?? {}).length, 'пункт', 'пункта', 'пунктов')}`],
     ['med', 'Таблетки', data.meds, (x) => `Таблетка за ${fmtDayShort(x.day)}`, () => ''],
     ['metric', 'Пункты', data.metrics, (x) => `${x.emoji} ${x.name}`.trim(), () => ''],
-    ['tag', 'События', data.tags, (x) => `${x.emoji} ${x.name}`.trim(), () => ''],
+    ['tag', 'События и признаки', data.tags, (x) => `${x.emoji} ${x.name}`.trim(), () => ''],
     ['insight', 'Разборы', data.insights, (x) => `Разбор ${fmtDayShort(x.period_start)} — ${fmtDayShort(x.period_end)}`, () => ''],
   ];
   const left = (iso) => Math.max(0, 30 - Math.floor((Date.now() - Date.parse(iso)) / 86400000));

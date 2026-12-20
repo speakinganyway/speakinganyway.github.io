@@ -211,9 +211,9 @@ export async function loadRange(userId: number, from: string, to: string) {
 
 export async function currentSignals(user: User) {
   const today = diaryDay(user.tz);
-  const metrics = await loadMetrics(user.id);
+  const [metrics, tags] = await Promise.all([loadMetrics(user.id), loadTags(user.id)]);
   const data = await loadRange(user.id, addDays(today, -35), today);
-  return computeSignals({ metrics, ...data, today, settings: user.settings });
+  return computeSignals({ metrics, tags, ...data, today, settings: user.settings });
 }
 
 const ALERT_INTRO: Record<string, string> = {
@@ -277,7 +277,10 @@ export async function buildCsv(user: User) {
   const eBy = new Map(entries.map((e) => [e.day, e]));
   const mBy = new Map(meds.map((m) => [m.day, m]));
   const hBy = new Map(health.map((h) => [h.day, h]));
-  const header = ['Дата', ...daily.map((m) => m.name + (m.unit ? `, ${m.unit}` : '')), 'Теги', 'Заметка',
+  const kindOf = new Map(tags.map((t) => [t.id, t.kind ?? 'event']));
+  const tagList = (ids: string[] | undefined, kind: string) =>
+    (ids ?? []).filter((id) => kindOf.get(id) === kind).map((id) => tagName.get(id)).filter(Boolean).join(', ');
+  const header = ['Дата', ...daily.map((m) => m.name + (m.unit ? `, ${m.unit}` : '')), 'События', 'Признаки спада', 'Признаки подъёма', 'Заметка',
     ...med.map((m) => `${m.name} до таблетки`), 'Время приёма', ...med.map((m) => `${m.name} после`),
     'Заметка до', 'Заметка после', 'Шаги (Health)', 'Сон (Health), ч'];
   const lines = [header.map(csvCell).join(';')];
@@ -285,7 +288,7 @@ export async function buildCsv(user: User) {
     const e = eBy.get(d), m = mBy.get(d), h = hBy.get(d);
     lines.push([
       d, ...daily.map((x) => e?.vals?.[x.id] ?? ''),
-      (e?.tag_ids ?? []).map((id: string) => tagName.get(id)).filter(Boolean).join(', '),
+      tagList(e?.tag_ids, 'event'), tagList(e?.tag_ids, 'down'), tagList(e?.tag_ids, 'up'),
       e?.note ?? '',
       ...med.map((x) => m?.before_vals?.[x.id] ?? ''),
       m?.taken_at ? fmtTime(m.taken_at, user.tz) : '',
@@ -338,6 +341,7 @@ const SYSTEM_PROMPT = `Ты — бережный помощник, которы�
 - Корреляция — не причина: формулируй как наблюдение («в дни с прогулкой настроение в среднем выше на 1,4»).
 - Отдельно посмотри на таблетку: как меняется сонливость через час после приёма и зависит ли это от времени приёма. Если сонливость после приёма заметно растёт, можно предложить обсудить с врачом перенос приёма на более позднее время. Никогда не советуй менять дозу или отменять лекарство самостоятельно.
 - Если видишь признаки спада, подъёма (меньше сна + больше энергии) или смешанного состояния — мягко предложи связаться с врачом и близкими.
+- Признаки спада и подъёма — это то, что она сама отметила за день (плаксивость, апатия, «не хочется спать» и т. п.). Смотри, как меняется их число по неделям и какие повторяются, и говори об этом бережно.
 - Советы — 2–4 штуки, маленькие и выполнимые на следующей неделе.
 - Объём — до 300 слов.
 
@@ -357,6 +361,7 @@ export async function generateInsight(user: User, opts: { end?: string; force?: 
     const metrics = await loadMetrics(user.id);
     const tags = await loadTags(user.id);
     const tagName = new Map(tags.map((t) => [t.id, t.name]));
+    const tagKind = new Map(tags.map((t) => [t.id, t.kind ?? 'event']));
     const { entries, meds, health } = await loadRange(user.id, addDays(end, -27), end);
     const daily = metrics.filter((m) => m.context === 'daily' && !m.archived);
     const medMetrics = metrics.filter((m) => m.context === 'med');
@@ -371,8 +376,12 @@ export async function generateInsight(user: User, opts: { end?: string; force?: 
       const parts = [`${d}${d >= start ? ' (эта неделя)' : ''}:`];
       if (e) {
         parts.push(daily.filter((x) => e.vals?.[x.id] != null).map((x) => `${x.name} ${fmtVal(x, e.vals[x.id])}`).join(', '));
-        const tg = (e.tag_ids ?? []).map((id: string) => tagName.get(id)).filter(Boolean);
+        const ofKind = (k: string) => (e.tag_ids ?? []).filter((id: string) => tagKind.get(id) === k)
+          .map((id: string) => tagName.get(id)).filter(Boolean);
+        const tg = ofKind('event'), dn = ofKind('down'), up = ofKind('up');
         if (tg.length) parts.push(`события: ${tg.join(', ')}`);
+        if (dn.length) parts.push(`признаки спада (${dn.length}): ${dn.join(', ')}`);
+        if (up.length) parts.push(`признаки подъёма (${up.length}): ${up.join(', ')}`);
         if (e.note) parts.push(`заметка: «${String(e.note).slice(0, 400).replace(/\s+/g, ' ')}»`);
       }
       if (m) {
@@ -391,8 +400,8 @@ export async function generateInsight(user: User, opts: { end?: string; force?: 
     }
     if (!dayLines.length) throw new HttpError(400, 'Пока нет записей для анализа');
 
-    const impact = tagImpact(entries, tags, mood?.id);
-    const signals = computeSignals({ metrics, entries, meds, health, today: end, settings: user.settings });
+    const impact = tagImpact(entries, tags.filter((t) => (t.kind ?? 'event') === 'event'), mood?.id);
+    const signals = computeSignals({ metrics, tags, entries, meds, health, today: end, settings: user.settings });
     const prev = must(await db.from('insights').select('content, period_end').eq('user_id', user.id)
       .eq('status', 'done').is('deleted_at', null).lt('period_end', start)
       .order('period_end', { ascending: false }).limit(1)) as any[];

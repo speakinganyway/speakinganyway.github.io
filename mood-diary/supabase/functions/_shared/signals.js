@@ -40,17 +40,21 @@ export function norm(metric, value) {
   return (Number(value) - Number(metric.min_value)) / span;
 }
 
+export const SIGNS_DOWN_PER_DAY = 5;   // столько признаков спада за день считается тяжёлым днём
+export const SIGNS_DOWN_STREAK = 3;    // столько таких дней подряд — предупреждение
+
 /**
  * @param {object} p
  * @param {Array} p.metrics  пункты дневника (с role)
  * @param {Array} p.entries  записи {day, vals}
  * @param {Array} [p.meds]   приёмы таблеток {day, taken_at}
  * @param {Array} [p.health] {day, sleep_hours}
+ * @param {Array} [p.tags]   теги {id, kind: 'event'|'down'|'up', role} — «тревожные звоночки»
  * @param {string} p.today   локальная дата YYYY-MM-DD
  * @param {object} [p.settings]
  * @returns {Array<{kind, level, title, text, details}>}
  */
-export function computeSignals({ metrics, entries, meds = [], health = [], today, settings = {} }) {
+export function computeSignals({ metrics, entries, meds = [], health = [], tags = [], today, settings = {} }) {
   const byRole = {};
   for (const m of metrics) {
     if (m.role && !m.deleted_at && !byRole[m.role]) byRole[m.role] = m;
@@ -90,16 +94,27 @@ export function computeSignals({ metrics, entries, meds = [], health = [], today
     return round1(Number(m.min_value) + n * (Number(m.max_value) - Number(m.min_value)));
   };
 
+  // признаки («тревожные звоночки»), отмеченные в записи дня
+  const liveTags = tags.filter((t) => !t.deleted_at);
+  const downIds = new Set(liveTags.filter((t) => t.kind === 'down').map((t) => t.id));
+  const crisisTagIds = new Set(liveTags.filter((t) => t.role === 'crisis').map((t) => t.id));
+  const tagIdsOf = (day) => entryByDay.get(day)?.tag_ids ?? [];
+  const downCount = (day) => tagIdsOf(day).filter((id) => downIds.has(id)).length;
+
   // ── кризис: самое важное, проверяем первым ──
-  if (byRole.crisis) {
-    for (const d of [today, addDays(today, -1)]) {
-      const v = val('crisis', d, false);
-      if (v != null && Number(v) > 0) {
-        push('crisis', 'alert', 'Тяжёлые мысли',
-          'Ты отметила мысли навредить себе. Пожалуйста, не оставайся с этим одна: напиши или позвони близкому, врачу. Экстренная помощь — 112.',
-          { day: d });
-        break;
-      }
+  for (const d of [today, addDays(today, -1)]) {
+    const v = byRole.crisis ? val('crisis', d, false) : null;
+    if (v != null && Number(v) > 0) {
+      push('crisis', 'alert', 'Тяжёлые мысли',
+        'Ты отметила мысли навредить себе. Пожалуйста, не оставайся с этим одна: напиши или позвони близкому, врачу. Экстренная помощь — 112.',
+        { day: d });
+      break;
+    }
+    if (tagIdsOf(d).some((id) => crisisTagIds.has(id))) {
+      push('crisis', 'alert', 'Тяжёлые мысли',
+        'Ты отметила, что не хочется существовать. Пожалуйста, не оставайся с этим одна: напиши или позвони близкому, врачу. Экстренная помощь — 112.',
+        { day: d, source: 'sign' });
+      break;
     }
   }
 
@@ -166,6 +181,26 @@ export function computeSignals({ metrics, entries, meds = [], health = [], today
       push('sleep', 'watch', more ? 'Спишь заметно больше' : 'Спишь заметно меньше',
         `Последние ночи ~${round1(recentSleep)} ч, а обычно ~${round1(baselineSleep)} ч.`,
         { recent: round1(recentSleep), baseline: round1(baselineSleep) });
+    }
+  }
+
+  // ── много признаков спада несколько дней подряд ──
+  // серия может заканчиваться сегодня или вчера (если сегодня ещё не заполнено)
+  if (downIds.size) {
+    for (const end of [today, addDays(today, -1)]) {
+      const streak = Array.from({ length: SIGNS_DOWN_STREAK }, (_, i) => addDays(end, -i));
+      const counts = streak.map(downCount);
+      if (counts.every((n) => n >= SIGNS_DOWN_PER_DAY)) {
+        const i = out.findIndex((s) => s.kind === 'depression');
+        if (i < 0 || out[i].level !== 'alert') {
+          if (i >= 0) out.splice(i, 1);
+          push('depression', 'alert', 'Похоже на спад',
+            `${SIGNS_DOWN_STREAK} дня подряд отмечено много признаков спада (${counts.slice().reverse().join(', ')}). ` +
+            'Береги себя и расскажи врачу и близким, как ты.',
+            { source: 'signs', days: SIGNS_DOWN_STREAK, counts: counts.slice().reverse() });
+        }
+        break;
+      }
     }
   }
 

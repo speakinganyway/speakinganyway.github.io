@@ -4,6 +4,7 @@ import { segmented, chip } from '../controls.js';
 import { lineChart, barChart, dumbbellChart, divergingColor } from '../charts.js';
 import { call, demo } from '../api.js';
 import { catEl } from '../cats.js';
+import { SIGNS_DOWN_PER_DAY } from '../signals.js';
 
 const PERIODS = [['day', 'День'], ['week', 'Неделя'], ['month', 'Месяц'], ['quarter', '3 мес'], ['year', 'Год']];
 const COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)'];
@@ -227,7 +228,7 @@ export async function render({ params, S, go }) {
   if (mood) {
     const withMood = entries.filter((e) => val(e, mood) != null);
     const rows = [];
-    for (const t of S.tags) {
+    for (const t of S.tags.filter((x) => (x.kind ?? 'event') === 'event')) {
       const yes = withMood.filter((e) => e.tag_ids?.includes(t.id)).map((e) => val(e, mood));
       const no = withMood.filter((e) => !e.tag_ids?.includes(t.id)).map((e) => val(e, mood));
       if (yes.length >= 2 && no.length >= 2) rows.push({ t, diff: avg(yes) - avg(no), n: yes.length });
@@ -250,6 +251,44 @@ export async function render({ params, S, go }) {
         h('p', { class: 'small muted', style: { marginBottom: '8px' } }, 'Насколько настроение в дни с событием выше или ниже, чем без него.'),
         list,
         h('p', { class: 'tiny muted', style: { marginTop: '6px' } }, 'Связь — не всегда причина. Но если что-то повторяется, это повод присмотреться.')));
+    }
+  }
+
+  // ── тревожные звоночки ──
+  const signTags = S.tags.filter((t) => t.kind === 'down' || t.kind === 'up');
+  if (signTags.length) {
+    const kindById = new Map(signTags.map((t) => [t.id, t.kind]));
+    const perDay = (kind) => {
+      const out = {};
+      for (const d of days) {
+        const e = eBy.get(d);
+        if (e) out[d] = (e.tag_ids ?? []).filter((id) => kindById.get(id) === kind).length;
+      }
+      return out;
+    };
+    const down = perDay('down'), up = perDay('up');
+    const total = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+    if (total(down) + total(up) > 0) {
+      const chart = (vals, color, name, ref) => (yearMode
+        ? lineChart({ days: xDays, yMin: 0, yMax: Math.max(ref ?? 0, 3, ...Object.values(weekly(xDays, vals))), height: 150,
+          series: [{ name, color, values: weekly(xDays, vals) }], fmtX: (d) => monthName(d).slice(0, 3).toLowerCase() })
+        : barChart({ days, values: vals, color, height: 150, ref, refLabel: ref ? `${ref} — тяжёлый день` : '', unit: 'призн.', digits: 0 }));
+      const freq = new Map();
+      for (const e of entries) for (const id of e.tag_ids ?? []) if (kindById.has(id)) freq.set(id, (freq.get(id) ?? 0) + 1);
+      const top = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8)
+        .map(([id, n]) => ({ t: signTags.find((x) => x.id === id), n })).filter((x) => x.t);
+      const heavy = Object.values(down).filter((n) => n >= SIGNS_DOWN_PER_DAY).length;
+      body.append(h('section', { class: 'card' },
+        h('div', { class: 'card-head' }, h('h2', null, 'Тревожные звоночки'), h('span', { class: 'hint' }, yearMode ? 'в среднем за день, по неделям' : 'сколько признаков за день')),
+        total(down) ? h('p', { class: 'bold', style: { margin: '4px 0 6px' } }, 'Спад') : null,
+        total(down) ? chart(down, 'var(--div-low)', 'Признаки спада', yearMode ? null : SIGNS_DOWN_PER_DAY) : null,
+        total(up) ? h('p', { class: 'bold', style: { margin: '12px 0 6px' } }, 'Подъём') : null,
+        total(up) ? chart(up, 'var(--s4)', 'Признаки подъёма', null) : null,
+        heavy ? h('p', { class: 'small', style: { marginTop: '8px' } },
+          `Дней, когда признаков спада было ${SIGNS_DOWN_PER_DAY} и больше: ${heavy}.`) : null,
+        top.length ? h('p', { class: 'small muted', style: { margin: '10px 0 6px' } }, 'Чаще всего') : null,
+        top.length ? h('div', { class: 'chips' }, top.map(({ t, n }) => h('span', { class: 'chip', 'aria-pressed': 'true' },
+          `${t.emoji} ${t.name} · ${n}`.trim()))) : null));
     }
   }
 

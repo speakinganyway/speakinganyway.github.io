@@ -201,8 +201,10 @@ async function act(user: User, action: string, p: any): Promise<unknown> {
 
     // ── теги ──
     case 'tag.save': {
-      const t = { name: str(p.tag?.name, 40), emoji: str(p.tag?.emoji, 8) };
+      const t: Record<string, unknown> = { name: str(p.tag?.name, 40), emoji: str(p.tag?.emoji, 8) };
       if (!t.name) throw new HttpError(400, 'Нужно название');
+      // тип тега: событие или признак спада/подъёма; role (кризисный признак) из приложения не меняется
+      if (['event', 'down', 'up'].includes(p.tag?.kind)) t.kind = p.tag.kind;
       if (p.tag?.id) return { tag: must(await db.from('tags').update(t).eq('user_id', uid).eq('id', p.tag.id).select().single()) };
       const max = must(await db.from('tags').select('sort').eq('user_id', uid).order('sort', { ascending: false }).limit(1)) as any[];
       return { tag: must(await db.from('tags').insert({ ...t, user_id: uid, sort: (max[0]?.sort ?? 0) + 1 }).select().single()) };
