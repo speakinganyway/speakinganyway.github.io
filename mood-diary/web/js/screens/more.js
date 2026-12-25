@@ -405,6 +405,8 @@ async function trash({ refresh }) {
     ['metric', 'Пункты', data.metrics, (x) => `${x.emoji} ${x.name}`.trim(), () => ''],
     ['tag', 'События и признаки', data.tags, (x) => `${x.emoji} ${x.name}`.trim(), () => ''],
     ['insight', 'Разборы', data.insights, (x) => `Разбор ${fmtDayShort(x.period_start)} — ${fmtDayShort(x.period_end)}`, () => ''],
+    ['wishcat', 'Категории вкусняшек', data.wishcats, (x) => `${x.emoji} ${x.name}`.trim(), () => 'вернётся вместе с хотелками'],
+    ['wish', 'Хотелки', data.wishes, (x) => x.title, (x) => (x.price != null ? `~${Number(x.price).toLocaleString('ru-RU')} €` : '')],
   ];
   const left = (iso) => Math.max(0, 30 - Math.floor((Date.now() - Date.parse(iso)) / 86400000));
   const content = [];

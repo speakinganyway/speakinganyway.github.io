@@ -61,6 +61,7 @@ const ICONS = {
   warn: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
   edit: '<path d="M4.5 19.5l1-4.5L15.8 4.7a1.6 1.6 0 0 1 2.3 0l1.2 1.2a1.6 1.6 0 0 1 0 2.3L9 18.5z"/>',
   copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
+  jar: '<path d="M7.5 4h9v3h-9z"/><path d="M7 7h10a2 2 0 0 1 1 1.7V18a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 18V8.7A2 2 0 0 1 7 7z"/><circle cx="12" cy="14" r="2.6"/><circle cx="11.2" cy="13.4" r=".4" fill="currentColor"/><circle cx="12.9" cy="14.6" r=".4" fill="currentColor"/>',
   table: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M10 5v14"/>',
 };
 
