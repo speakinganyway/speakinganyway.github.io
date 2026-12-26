@@ -2,7 +2,7 @@
 // Нужен, чтобы посмотреть и потрогать приложение без Telegram и сервера.
 import { computeSignals } from './signals.js';
 
-const KEY = 'mood-diary-demo-v3';
+const KEY = 'mood-diary-demo-v2';
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now());
 const nowIso = () => new Date().toISOString();
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Moscow';
@@ -163,28 +163,8 @@ function seed() {
   }];
   return {
     user: { id: 1, first_name: 'Демо', tz, paused_until: null, health_token: 'demo-token-' + uuid().slice(0, 8), trusted: null, settings: DEFAULT_SETTINGS },
-    metrics, tags, entries, meds, health, insights, alerts: [], ...seedWishes(),
+    metrics, tags, entries, meds, health, insights, alerts: [],
   };
-}
-
-// «Банка вкусняшек» в демо-режиме
-function seedWishes() {
-  const ts = (daysAgo) => new Date(Date.now() - daysAgo * 86400000).toISOString();
-  const cat = (name, emoji, sort) => ({ id: uuid(), name, emoji, sort, created_at: ts(30), deleted_at: null });
-  const wishcats = [cat('Домик', '🏠', 0), cat('Хотелки Ани', '🐱', 1), cat('Хотелки Гоши', '🐾', 2)];
-  const [home, anya, gosha] = wishcats.map((c) => c.id);
-  const w = (category_id, title, price, priority, note = '', done = null, ago = 5) =>
-    ({ id: uuid(), category_id, title, price, priority, note, done_at: done, created_at: ts(ago), deleted_at: null });
-  const wishes = [
-    w(home, 'Пуфик под ноги для кресла', 45, 1, 'Бежевый, под цвет кресла'),
-    w(home, 'Ночник-котик', 25, 3),
-    w(home, 'Плед потеплее', 60, 2, '', null, 8),
-    w(home, 'Кашпо для монстеры', 30, 2, '', ts(3), 20),
-    w(anya, 'Солнечные очки', 120, 1, 'Примерить в My Mall'),
-    w(anya, 'Курс по керамике', null, 3),
-    w(gosha, 'Наушники для бега', 90, 2),
-  ];
-  return { wishcats, wishes };
 }
 
 let state = null;
@@ -351,68 +331,16 @@ export async function handle(action, p) {
       save();
       return { ok: true };
     }
-    case 'wish.list': {
-      const cats = sortBy(active(s.wishcats));
-      return { categories: cats, wishes: active(s.wishes).sort((a, b) => a.created_at.localeCompare(b.created_at)) };
-    }
-    case 'wish.save': {
-      const x = p.wish ?? {};
-      const title = String(x.title ?? '').trim().slice(0, 120);
-      if (!title) err('Напиши, что хочется');
-      if (!s.wishcats.some((c) => c.id === x.category_id && !c.deleted_at)) err('Выбери категорию');
-      const row = {
-        title, category_id: x.category_id, note: String(x.note ?? '').trim().slice(0, 1000),
-        priority: [1, 2, 3].includes(Number(x.priority)) ? Number(x.priority) : 2,
-        price: x.price === '' || x.price == null || !Number.isFinite(Number(x.price)) ? null : Math.max(0, Math.round(Number(x.price) * 100) / 100),
-      };
-      let wsh = x.id && s.wishes.find((y) => y.id === x.id);
-      if (wsh) Object.assign(wsh, row);
-      else { wsh = { id: uuid(), ...row, done_at: null, created_at: nowIso(), deleted_at: null }; s.wishes.push(wsh); }
-      save();
-      return { wish: wsh };
-    }
-    case 'wish.done':
-    case 'wish.delete': {
-      const wsh = s.wishes.find((y) => y.id === p.id);
-      if (wsh && action === 'wish.done') wsh.done_at = p.done ? nowIso() : null;
-      if (wsh && action === 'wish.delete') wsh.deleted_at = nowIso();
-      save();
-      return action === 'wish.done' ? { wish: wsh } : { ok: true };
-    }
-    case 'wishcat.save': {
-      const name = String(p.cat?.name ?? '').trim().slice(0, 40);
-      if (!name) err('Нужно название');
-      let c = p.cat?.id && s.wishcats.find((y) => y.id === p.cat.id);
-      if (c) Object.assign(c, { name, emoji: p.cat.emoji || '' });
-      else {
-        c = { id: uuid(), name, emoji: p.cat?.emoji || '', sort: Math.max(0, ...s.wishcats.map((y) => y.sort)) + 1, created_at: nowIso(), deleted_at: null };
-        s.wishcats.push(c);
-      }
-      save();
-      return { cat: c };
-    }
-    case 'wishcat.delete': {
-      const c = s.wishcats.find((y) => y.id === p.id);
-      if (c) c.deleted_at = nowIso();
-      save();
-      return { ok: true };
-    }
     case 'trash.list': {
       const del = (xs) => xs.filter((x) => x.deleted_at).sort((a, b) => b.deleted_at.localeCompare(a.deleted_at));
-      return {
-        entries: del(s.entries), meds: del(s.meds), metrics: del(s.metrics), tags: del(s.tags), insights: del(s.insights),
-        wishes: del(s.wishes), wishcats: del(s.wishcats),
-      };
+      return { entries: del(s.entries), meds: del(s.meds), metrics: del(s.metrics), tags: del(s.tags), insights: del(s.insights) };
     }
     case 'trash.restore':
     case 'trash.purge': {
-      const coll = { entry: 'entries', med: 'meds', metric: 'metrics', tag: 'tags', insight: 'insights', wish: 'wishes', wishcat: 'wishcats' }[p.type];
+      const coll = { entry: 'entries', med: 'meds', metric: 'metrics', tag: 'tags', insight: 'insights' }[p.type];
       const x = s[coll].find((y) => y.id === p.id);
       if (!x) return { ok: true };
-      if (action === 'trash.purge') {
-        s[coll] = s[coll].filter((y) => y.id !== p.id);
-        if (coll === 'wishcats') s.wishes = s.wishes.filter((y) => y.category_id !== p.id);
-      }
+      if (action === 'trash.purge') s[coll] = s[coll].filter((y) => y.id !== p.id);
       else {
         if ((coll === 'entries' || coll === 'meds') && s[coll].some((y) => y.day === x.day && !y.deleted_at)) {
           err('На этот день уже есть другая запись. Удали её, чтобы восстановить эту.');

@@ -514,25 +514,3 @@ ol.howto li { padding-left: 4px; }
 @media (min-width: 420px) {
   .tiles { grid-template-columns: repeat(4, 1fr); }
 }
-
-/* ───────────── банка вкусняшек ───────────── */
-.p1 { --p: var(--s1); }
-.p2 { --p: var(--s4); }
-.p3 { --p: var(--s3); }
-.wish-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; font-weight: 700; color: var(--muted); padding: 0 2px; }
-.wish-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.wish-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--p); }
-.wish-cat .card-head { margin-bottom: 2px; }
-.wish-sum { margin-bottom: 10px; }
-.wish-list { margin: 0 -16px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.list-item.wish { box-shadow: inset 4px 0 0 var(--p); cursor: default; }
-.list-item.wish:active { background: transparent; }
-.wish-open { all: unset; flex: 1; min-width: 0; cursor: pointer; padding: 4px 0; }
-.wish-open:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; border-radius: 6px; }
-.wish-open small { white-space: normal !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.list-item.wish.done { box-shadow: none; }
-.list-item.wish.done .wish-dot { background: var(--line); }
-.list-item.wish.done b { text-decoration: line-through; color: var(--muted); }
-.wish-done-toggle { all: unset; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; margin-top: 6px; font-weight: 800; font-size: 14.5px; color: var(--muted); cursor: pointer; }
-.wish-done-toggle svg { width: 18px; height: 18px; }
-.wish-done-toggle + .wish-list { margin-top: 4px; margin-bottom: 0; }

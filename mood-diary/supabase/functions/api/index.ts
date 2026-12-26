@@ -98,27 +98,6 @@ async function bootstrap(user: User) {
   };
 }
 
-// ───────────────────────── банка вкусняшек ─────────────────────────
-
-const DEFAULT_WISH_CATEGORIES = [
-  { name: 'Домик', emoji: '🏠' },
-  { name: 'Хотелки Ани', emoji: '🐱' },
-  { name: 'Хотелки Гоши', emoji: '🐾' },
-];
-
-/** Категории и хотелки. При самом первом открытии создаёт категории по умолчанию. */
-async function wishList(uid: number) {
-  const any = must(await db.from('wish_categories').select('id').eq('user_id', uid).limit(1)) as any[];
-  if (!any.length) {
-    must(await db.from('wish_categories').insert(DEFAULT_WISH_CATEGORIES.map((c, i) => ({ ...c, sort: i, user_id: uid }))));
-  }
-  const [cats, wishes] = await Promise.all([
-    db.from('wish_categories').select('*').eq('user_id', uid).is('deleted_at', null).order('sort').order('created_at'),
-    db.from('wishes').select('*').eq('user_id', uid).is('deleted_at', null).order('created_at'),
-  ]);
-  return { categories: must(cats), wishes: must(wishes) };
-}
-
 const METRIC_FIELDS = ['name', 'emoji', 'kind', 'min_value', 'max_value', 'step', 'min_label', 'max_label', 'unit', 'polarity', 'role', 'context', 'archived'];
 
 function cleanMetric(m: any) {
@@ -234,67 +213,21 @@ async function act(user: User, action: string, p: any): Promise<unknown> {
       must(await db.from('tags').update({ deleted_at: new Date().toISOString() }).eq('user_id', uid).eq('id', str(p.id, 40)));
       return { ok: true };
 
-    // ── банка вкусняшек (хотелки) ──
-    case 'wish.list':
-      return await wishList(uid);
-    case 'wish.save': {
-      const w = p.wish ?? {};
-      const row: Record<string, unknown> = {
-        title: str(w.title, 120),
-        note: str(w.note, 1000),
-        priority: [1, 2, 3].includes(Number(w.priority)) ? Number(w.priority) : 2,
-        price: w.price === '' || w.price == null || !Number.isFinite(Number(w.price)) ? null
-          : Math.min(99_999_999, Math.max(0, Math.round(Number(w.price) * 100) / 100)),
-      };
-      if (!row.title) throw new HttpError(400, 'Напиши, что хочется');
-      const cat = must(await db.from('wish_categories').select('id').eq('user_id', uid).eq('id', str(w.category_id, 40))
-        .is('deleted_at', null).maybeSingle());
-      if (!cat) throw new HttpError(400, 'Выбери категорию');
-      row.category_id = (cat as any).id;
-      if (w.id) return { wish: must(await db.from('wishes').update(row).eq('user_id', uid).eq('id', str(w.id, 40)).select().single()) };
-      return { wish: must(await db.from('wishes').insert({ ...row, user_id: uid }).select().single()) };
-    }
-    case 'wish.done':
-      return {
-        wish: must(await db.from('wishes').update({ done_at: p.done ? new Date().toISOString() : null })
-          .eq('user_id', uid).eq('id', str(p.id, 40)).select().single()),
-      };
-    case 'wish.delete':
-      must(await db.from('wishes').update({ deleted_at: new Date().toISOString() }).eq('user_id', uid).eq('id', str(p.id, 40)));
-      return { ok: true };
-    case 'wishcat.save': {
-      const c = { name: str(p.cat?.name, 40), emoji: str(p.cat?.emoji, 8) };
-      if (!c.name) throw new HttpError(400, 'Нужно название');
-      if (p.cat?.id) return { cat: must(await db.from('wish_categories').update(c).eq('user_id', uid).eq('id', str(p.cat.id, 40)).select().single()) };
-      const max = must(await db.from('wish_categories').select('sort').eq('user_id', uid).order('sort', { ascending: false }).limit(1)) as any[];
-      return { cat: must(await db.from('wish_categories').insert({ ...c, user_id: uid, sort: (max[0]?.sort ?? 0) + 1 }).select().single()) };
-    }
-    case 'wishcat.delete':
-      // хотелки внутри остаются привязаны к категории и вернутся вместе с ней из корзины
-      must(await db.from('wish_categories').update({ deleted_at: new Date().toISOString() }).eq('user_id', uid).eq('id', str(p.id, 40)));
-      return { ok: true };
-
     // ── корзина ──
     case 'trash.list': {
       const since = new Date(Date.now() - 30 * 86400_000).toISOString();
       const q = (t: string, cols: string) => db.from(t).select(cols).eq('user_id', uid).not('deleted_at', 'is', null)
         .gte('deleted_at', since).order('deleted_at', { ascending: false });
-      const [entries, meds, metrics, tags, insights, wishes, wishcats] = await Promise.all([
+      const [entries, meds, metrics, tags, insights] = await Promise.all([
         q('entries', 'id, day, note, vals, deleted_at'), q('med_logs', 'id, day, taken_at, deleted_at'),
         q('metrics', 'id, name, emoji, deleted_at'), q('tags', 'id, name, emoji, deleted_at'),
         q('insights', 'id, period_start, period_end, deleted_at'),
-        q('wishes', 'id, title, price, deleted_at'), q('wish_categories', 'id, name, emoji, deleted_at'),
       ]);
-      return {
-        entries: must(entries), meds: must(meds), metrics: must(metrics), tags: must(tags), insights: must(insights),
-        wishes: must(wishes), wishcats: must(wishcats),
-      };
+      return { entries: must(entries), meds: must(meds), metrics: must(metrics), tags: must(tags), insights: must(insights) };
     }
     case 'trash.restore':
     case 'trash.purge': {
-      const table = ({
-        entry: 'entries', med: 'med_logs', metric: 'metrics', tag: 'tags', insight: 'insights', wish: 'wishes', wishcat: 'wish_categories',
-      } as Record<string, string>)[p.type];
+      const table = ({ entry: 'entries', med: 'med_logs', metric: 'metrics', tag: 'tags', insight: 'insights' } as Record<string, string>)[p.type];
       if (!table) throw new HttpError(400, 'Неизвестный тип');
       const id = str(p.id, 40);
       if (action === 'trash.purge') {

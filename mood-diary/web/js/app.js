@@ -14,7 +14,6 @@ const TABS = [
   ['today', 'Дневник', 'diary'],
   ['meds', 'Таблетки', 'pill'],
   ['stats', 'Статистика', 'stats'],
-  ['jar', 'Вкусняшки', 'jar'],
   ['more', 'Ещё', 'more'],
 ];
 
@@ -78,7 +77,6 @@ const loaders = {
   meds: () => import('./screens/meds.js'),
   stats: () => import('./screens/stats.js'),
   more: () => import('./screens/more.js'),
-  jar: () => import('./screens/jar.js'),
 };
 
 function renderTabs(active) {
